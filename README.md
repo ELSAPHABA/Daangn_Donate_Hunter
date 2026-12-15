@@ -4,6 +4,20 @@
 
 이 문서는 프로젝트 구조, 실행 방법, 주요 기능, 설정값, 저장 데이터 구조를 설명합니다. 토큰, 채팅 ID, 프록시 계정 같은 민감 정보는 포함하지 않습니다.
 
+## 기술 스택 및 버전
+
+| 분류 | 기술 | 버전 / 역할 |
+| --- | --- | --- |
+| 언어 | Python | `>=3.11`; Docker: `3.11-slim-bookworm` |
+| Telegram | `python-telegram-bot[job-queue]` | `==21.9`; 봇 UI 및 스케줄러 |
+| HTTP | `requests[socks]` | `==2.32.3`; 프록시 지원 |
+| HTML | `beautifulsoup4` | `==4.12.3` |
+| 환경 설정 | `python-dotenv` | `==1.0.1` |
+| 영속화 | JSON 파일 | 사용자·동네DB·탐색 상태 저장 |
+| 배포 | Docker / GitHub Actions | RPi3 SSH, `compileall` 검사 |
+
+위 의존성 버전은 `pyproject.toml`의 고정값이며, 라이선스는 저장소의 `LICENSE`에 따른 **GNU AGPL v3**입니다.
+
 ## 주요 기능
 
 - Telegram 봇 키보드와 slash command로 탐지 동네, 탐지 키워드, 제외 키워드, 알림 상태를 관리합니다.
@@ -15,6 +29,40 @@
 - 제외 키워드가 상품 제목에 토큰 기반 AND 방식으로 매칭되면 해당 유저에게 알림을 보내지 않습니다.
 - 사용자 활동은 `user_activity.log`, 오류는 `error.log`에 기록합니다.
 - 여러 Proxy와 User-Agent를 사용해 요청을 분산할 수 있습니다.
+
+## 시스템 워크플로
+
+### 나눔 상품 탐색 및 알림
+
+```mermaid
+flowchart TD
+    User([Telegram 사용자]) <-->|동네 / 키워드 / 알림 설정| Bot[bot/handlers.py]
+    Bot <--> Store[(JsonStore / users.json)]
+    Job[JobQueue / 주기적 탐색] --> Monitor[DonationMonitor]
+    Store --> Monitor
+    Monitor --> Query[동네 및 키워드별 검색]
+    UA[User-Agent 로테이션] --> Scraper
+    Proxy[선택적 Proxy 로테이션] --> Scraper
+    Query --> Scraper[DaangnScraper / requests 및 HTML 파싱]
+    Scraper <--> Daangn[당근 페이지 / API]
+    Scraper --> Filter[나눔 여부 / 키워드 / 제외 키워드 / URL 중복 확인]
+    Filter <--> State[(scrape_state.json)]
+    Filter -->|조건 충족| Notifier[TelegramNotifier]
+    Notifier -->|새 나눔 상품 알림| User
+```
+
+### 동네DB 수집 및 자동 배포
+
+```mermaid
+flowchart LR
+    Monthly[JobQueue / 매월 1일 전체 및 10일 증분] --> Collector[AreaDatabaseCollector]
+    Collector --> Web[당근 동네 정보 조회]
+    Web --> Areas[(areas.json)]
+    Push[main 브랜치 Push] --> CI[GitHub Actions / 설치 및 compileall]
+    CI --> SSH[RPi3 SSH 배포]
+    SSH --> Build[Docker 이미지 빌드]
+    Build --> Run[컨테이너 재실행 /data 볼륨 유지]
+```
 
 ## 실행 환경
 
