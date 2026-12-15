@@ -1,0 +1,1721 @@
+# Code History
+
+## 작업 로그
+
+- `Bot_Function_Specification.md` 확인
+- 기존 저장소 파일 확인
+- 기존 `README.md` 확인
+- 기존 `user_agents.py` 확인
+- 기존 `user-agents.txt` 확인
+- 기존 봇/스크래퍼/저장소 구현 파일 부재 확인
+- `.env` 기반 프록시 환경 변수 확인
+- `.gitignore` 확인
+
+- `agent-browser` skill 확인
+- `cross-verify` skill 확인
+- `agent-browser skills get core` 실행
+- 당근 검색 페이지 브라우저 확인
+- `https://www.daangn.com/kr/buy-sell/s/?price=0__0` 열기
+- `agent-browser snapshot -i -u -c` 실행
+- 당근 나눔 필터 URL 동작 확인
+- 상품 상세 링크가 `/kr/buy-sell/.../` 형태로 노출됨 확인
+- 명세 CSS selector 외 fallback 링크 탐색 필요 확인
+- `agent-browser close` 실행
+
+- `requirements.txt` 작성
+- `beautifulsoup4` 의존성 추가
+- `python-dotenv` 의존성 추가
+- `python-telegram-bot[job-queue]` 의존성 추가
+- `requests[socks]` 의존성 추가
+
+- 설정 모듈 작성
+- `.env` 로딩 기능 작성
+- `TELEGRAM_BOT_TOKEN` 설정 작성
+- `DATA_DIR` 설정 작성
+- `users.json` 경로 설정 작성
+- `areas.json` 경로 설정 작성
+- `scrape_state.json` 경로 설정 작성
+- `user_activity.log` 경로 설정 작성
+- `error.log` 경로 설정 작성
+- 스크래핑 주기 설정 작성
+- 스크래핑 timeout 설정 작성
+- 프록시 로테이션 주기 설정 작성
+- `ADMIN_CHAT_IDS` 설정 작성
+
+- 로깅 모듈 작성
+- 사용자 활동 로그 logger 작성
+- 오류 로그 logger 작성
+- 로그 파일 UTF-8 기록 설정 작성
+- 로그 핸들러 중복 방지 처리 작성
+
+- 도메인 모델 작성
+- `ALL_KEYWORD = "전체"` 작성
+- `Region` 모델 작성
+- `Region.dong_name` 속성 작성
+- `Subscription` 모델 작성
+- `ScrapedItem` 모델 작성
+
+- 당근 URL/query 모듈 작성
+- 당근 검색 기본 URL 작성
+- 당근 origin 상수 작성
+- 동네/키워드 입력 sanitizing 작성
+- 키워드 미입력 시 `전체` 처리 작성
+- 탐지 링크 생성 함수 작성
+- 키워드 공백 `+` 인코딩 처리 작성
+- 외부 URL 차단 함수 작성
+- `www.daangn.com` URL만 허용하도록 수정
+- `javascript:` URL 차단 확인
+
+- 프록시 모듈 작성
+- `PROXY_HOST_1`부터 `PROXY_HOST_12` 로딩 작성
+- 프록시 host 숫자 순 정렬 작성
+- SOCKS5 proxy URL 작성
+- 프록시 15분 로테이션 작성
+- 프록시 username/password URL 인코딩 작성
+- 프록시 설정 누락 시 direct 연결 fallback 작성
+
+- User-Agent 모듈 작성
+- 기존 `user_agents.py` 로직 유지
+- User-Agent 목록 파일 로딩 작성
+- User-Agent 랜덤 선택 작성
+- rotate interval 처리 작성
+- User-Agent 중복 회피 rotate 작성
+- 실행 위치 변화에 따른 파일 경로 보강
+- 이후 `resources/user-agents.txt` 기준으로 경로 수정
+
+- JSON 저장소 작성
+- `JsonStore` 작성
+- `users.json` 초기화 작성
+- `areas.json` 초기화 작성
+- `scrape_state.json` 초기화 작성
+- 원자적 JSON 쓰기 작성
+- 사용자 생성 기능 작성
+- 사용자 조회 기능 작성
+- 활성 사용자 조회 기능 작성
+- 동네 DB 조회 기능 작성
+- 동네 DB upsert 기능 작성
+- 마지막 동네 번호 저장 기능 작성
+- 동네 이름/끝부분 매칭 검색 기능 작성
+- 사용자 동네 추가 기능 작성
+- 사용자 동네 삭제 기능 작성
+- 사용자 키워드 추가 기능 작성
+- 사용자 키워드 삭제 기능 작성
+- 사용자 알림 on/off 기능 작성
+- 사용자 구독 링크 재생성 기능 작성
+- 최신 상품 URL 저장 기능 작성
+- 최신 상품 URL 조회 기능 작성
+- JSON 손상 시 기본값으로 덮어쓰던 동작 제거
+- JSON 손상 시 `.corrupt` 백업 후 예외 발생 처리 작성
+- `전체` 키워드가 있으면 실제 구독은 `전체`만 생성하도록 수정
+- `전체` 삭제 시 기존 키워드 구독 복원되도록 구독 재생성 로직 작성
+
+- 당근 스크래퍼 작성
+- 명세 상품 CSS selector 작성
+- 명세 동네 제목 CSS selector 작성
+- `DaangnScraper` 작성
+- `requests.Session` 사용 작성
+- User-Agent header 적용 작성
+- 프록시 적용 작성
+- timeout 내 요청 처리 작성
+- 최초 실패 시 1회 재시도 작성
+- 최신 상품 탐지 기능 작성
+- 상품 제목 추출 작성
+- 상품 URL 정규화 작성
+- CSS selector 실패 시 상품 상세 링크 fallback 작성
+- fallback에서 검색/카테고리 링크 제외 처리 작성
+- 동네 번호 샘플 수집 기능 작성
+- 샘플 수집 최대 20개 제한 작성
+- 요청 번호와 응답 URL 번호 비교 작성
+- 번호 불일치 시 `AreaNumberMismatch` 발생 작성
+- 번호 불일치 시 탐색 종료 처리 작성
+- 동네 제목에서 `중고거래` 제거 작성
+- 동네 수집 실패 시 오류 로그 작성
+
+- 텔레그램 알림 모듈 작성
+- `TelegramNotifier` 작성
+- 나눔 탐지 알림 메시지 포맷 작성
+- `https://www.daangn.com` 기반 링크 전송 작성
+- 메시지 전송 실패 시 오류 로그 작성
+
+- 주기 모니터링 모듈 작성
+- `DonationMonitor` 작성
+- 활성 사용자 구독 순회 작성
+- `detect_link`별 구독 그룹화 작성
+- 동일 링크를 여러 사용자가 구독해도 모두 알림 받도록 수정
+- 최신 상품 URL 비교 작성
+- 최초 탐지 시 state 저장만 수행하도록 작성
+- 변경 탐지 시 알림 전송 작성
+- 동기 스크래핑을 `asyncio.to_thread`로 offload 작성
+- 스크래핑 실패 시 오류 로그 작성
+
+- 텔레그램 봇 핸들러 작성
+- `/start` 작성
+- `/settings` 작성
+- `/help` 작성
+- `/keyboardon` 작성
+- `/keyboardoff` 작성
+- `/manage` 작성
+- CustomKeyboard 작성
+- 탐지 동네 설정 메뉴 작성
+- 탐지 동네 조회 작성
+- 탐지 동네 추가 작성
+- 탐지 동네 삭제 작성
+- 탐지 키워드 설정 메뉴 작성
+- 탐지 키워드 조회 작성
+- 탐지 키워드 추가 작성
+- 탐지 키워드 삭제 작성
+- `전체` 키워드 버튼 작성
+- 알림 설정 toggle 작성
+- 사용자 활동 로그 기록 작성
+- 오류 로그 조회 작성
+- `/manage` 관리자 권한 검사 작성
+- `ADMIN_CHAT_IDS` 기반 오류 로그 접근 제한 작성
+- 텔레그램 빈 메시지 불가 문제로 `전체` 명시 입력/버튼 방식 작성
+
+- 실행 진입점 작성
+- `app.py` 작성
+- `build_components()` 작성
+- `run_bot()` 작성
+- `run_area_scrape_sample()` 작성
+- `argparse` subcommand 작성
+- `bot` subcommand 작성
+- `scrape-areas-sample` subcommand 작성
+- JobQueue 반복 실행 등록 작성
+- JobQueue callback async 함수로 수정
+
+- GitHub Actions 작성
+- `.github/workflows/deploy.yml` 작성
+- main branch push trigger 작성
+- Python 3.11 설정 작성
+- 의존성 설치 step 작성
+- compile smoke test 작성
+- `.env` 작성 step 작성
+- 프록시 secrets 작성
+- `TELEGRAM_BOT_TOKEN` secret 작성
+- `ADMIN_CHAT_IDS` secret 작성
+- Raspberry Pi SSH 배포 step 작성
+- 원격 서버 `.env` 작성 추가
+- 원격 서버 `pip install -e .` 작성
+- systemd restart 작성
+
+- README 작성
+- 설치 명령 작성
+- 봇 실행 명령 작성
+- 동네 번호 샘플 수집 명령 작성
+- 콘솔 스크립트 실행 명령 작성
+- 런타임 데이터/로그 파일 위치 작성
+- 코드 구조 설명 작성
+
+- `.gitignore` 수정
+- `data/` ignore 추가
+- `user_activity.log` ignore 추가
+- `error.log` ignore 추가
+
+- 의존성 설치 실행
+- `python -m pip install -r requirements.txt` 실행
+- `python-telegram-bot` import 실패 해결
+
+- 1차 컴파일 검증 실행
+- `python -m compileall .` 실행
+- 컴파일 통과 확인
+
+- 동네 번호 샘플 수집 테스트 실행
+- 임시 `DATA_DIR` 생성
+- 임시 `USER_ACTIVITY_LOG` 설정
+- 임시 `ERROR_LOG` 설정
+- 프록시 환경 변수 비활성화
+- `python app.py scrape-areas-sample --start 295 --count 1 --delay 0` 실행
+- `수집 동네 1개, last_area_number=295` 확인
+- 임시 데이터 폴더 삭제
+
+- 저장소 로직 임시 검증 작성/실행
+- `전체` 키워드 구독 정책 확인
+- 외부 URL 차단 확인
+- `javascript:` URL 차단 확인
+- 동일 `detect_link` 다중 사용자 알림 확인
+- 임시 테스트 데이터 삭제
+
+- Python 캐시 삭제
+- `__pycache__` 삭제
+- `*.pyc` 삭제
+- `*.pyo` 삭제
+
+- 초기 cross-verify 서브에이전트 생성
+- Gemini Reviewer 역할 서브에이전트 생성
+- Copilot Reviewer 역할 서브에이전트 생성
+- 초기 시도는 실제 Gemini/Copilot CLI One-shot이 아니었음 확인
+- 사용자에게 실제 One-shot 미실행 사실 정정
+
+- 초기 역할 기반 리뷰 내용 수집
+- `전체` 키워드 중복 구독 문제 지적 수집
+- JobQueue 이벤트 루프 블로킹 문제 지적 수집
+- 동네 번호 불일치 종료 조건 문제 지적 수집
+- 외부 URL 전송 가능성 지적 수집
+- JSON 손상 시 데이터 유실 가능성 지적 수집
+- `/manage` 권한 없음 지적 수집
+- 프록시 URL 인코딩 문제 지적 수집
+- 동일 `detect_link` 다중 사용자 알림 누락 문제 지적 수집
+- CI/CD token 주입 부족 지적 수집
+- 캐시 미청소 지적 수집
+
+- 초기 리뷰 기반 개선 반영
+- `전체` 키워드 우선 정책 수정
+- 스크래핑 `asyncio.to_thread` offload 수정
+- 동네 번호 불일치 시 종료 수정
+- 외부 URL 차단 수정
+- JSON 손상 백업 처리 수정
+- `/manage` 관리자 제한 수정
+- 프록시 인증 정보 URL 인코딩 수정
+- 동일 링크 다중 사용자 알림 누락 수정
+- CI `.env` token 작성 보강
+- 캐시 삭제 수행
+
+- `app.py`를 `main.py`로 변경
+- 구현 파일을 `daangn_donate_hunter/` 패키지로 1차 이동
+- 패키지 `__init__.py` 작성
+- 루트 `main.py` wrapper 작성
+- 내부 import를 `daangn_donate_hunter.*` 기준으로 수정
+- `pyproject.toml` 작성
+- console script 작성
+- README 명령을 `python main.py ...`로 수정
+- CI 명령을 `pip install -e .`로 수정
+
+- 패키지 구조 검증 실행
+- `python -m compileall -q main.py daangn_donate_hunter` 실행
+- `pyproject.toml` 파싱 확인
+- `import main` 확인
+- `python main.py scrape-areas-sample --start 295 --count 1 --delay 0` 실행
+- 샘플 수집 1건 성공 확인
+- 캐시 삭제
+
+- 실제 cross-verify 재진행 준비
+- 수정된 `cross-verify/SKILL.md` 다시 읽기
+- `gemini-reviewer.md` 위치 확인
+- `copilot-reviewer.md` 위치 확인
+- `review-prompt.txt` 작성
+- `review-prompt.txt` 존재 확인
+
+- Gemini One-shot 실행
+- Gemini Reviewer Sub-Agent 생성
+- `C:\Users\sb079\.agents\skills\cross-verify\gemini-reviewer.md` 읽기
+- 실제 사용자 PowerShell PATH에서 Gemini CLI 실행
+- 실행 명령: `Get-Content .\review-prompt.txt | gemini -y -o text`
+- exit code `0` 확인
+- timeout 없음 확인
+- 실패 없음 확인
+- 치명적 stderr 없음 확인
+- Windows 10 UI 기능 경고 확인
+- `YOLO mode is enabled` 경고 확인
+- `Ripgrep is not available. Falling back to GrepTool.` 경고 확인
+- skill conflict 경고 확인
+
+- Gemini 리뷰 내용 수집
+- 핵심 기능은 명세를 대체로 충족한다는 평가 수집
+- 패키지 분리, `main.py`, `pyproject.toml` 도입이 적절하다는 평가 수집
+- `전체` 키워드 우선 처리 적절하다는 평가 수집
+- `detect_link` 그룹화 적절하다는 평가 수집
+- CSS selector 의존성 리스크 수집
+- 설치 후 `user-agents.txt` 경로 문제 가능성 수집
+- `pyproject.toml` package-data 누락 지적 수집
+- `user_agents.py` 경로 로직 정리 필요 지적 수집
+- `JsonStore` 원자적 쓰기/복구 테스트 필요 지적 수집
+- 상품 없는 페이지에서 scraper `None` 반환 테스트 필요 지적 수집
+
+- Copilot One-shot 실행
+- Copilot Reviewer Sub-Agent 생성
+- `C:\Users\sb079\.agents\skills\cross-verify\copilot-reviewer.md` 읽기
+- `copilot --help` 실행
+- `-p, --prompt` non-interactive 지원 확인
+- 실제 사용자 PowerShell PATH에서 Copilot CLI 실행
+- 실행 명령: `$prompt = Get-Content -Raw .\review-prompt.txt`
+- 실행 명령: `copilot -C "D:\HongDev\ELSAPHABA\Daangn_Donate_Hunter" -p $prompt --allow-all-tools --allow-all-paths --deny-tool='write' --no-color --silent --stream off`
+- exit code `0` 확인
+- timeout 없음 확인
+- stderr/경고 없음 확인
+- Copilot 실행 중 코드 수정 없음 확인
+
+- Copilot 리뷰 내용 수집
+- `pyproject.toml` entry point `main:main` 불안정 가능성 지적 수집
+- 패키지 기준 entry point 권장 수집
+- `__main__.py` 추가 권장 수집
+- 패키지 내부 폴더 추가 분류 권장 수집
+- `user-agents.txt` 상대 경로 문제 지적 수집
+- `data/` `.gitignore` 포함 확인 요청 수집
+- 내부 상대 import 정상 평가 수집
+
+- 실제 One-shot 리뷰 기반 개선 반영
+- `daangn_donate_hunter/main.py` 작성
+- 루트 `main.py` wrapper 유지
+- `daangn_donate_hunter/__main__.py` 작성
+- `pyproject.toml` entry point를 `daangn_donate_hunter.main:main`으로 변경
+- `user-agents.txt`를 `daangn_donate_hunter/resources/user-agents.txt`로 이동
+- `pyproject.toml` package-data 설정 추가
+- README 실행 명령 보강
+- `python -m daangn_donate_hunter` 실행 지원 추가
+- `review-prompt.txt` 삭제
+- 캐시 삭제
+
+- `daangn_donate_hunter` 내부 추가 분류
+- `daangn_donate_hunter/bot/` 작성
+- `daangn_donate_hunter/core/` 작성
+- `daangn_donate_hunter/monitoring/` 작성
+- `daangn_donate_hunter/notifications/` 작성
+- `daangn_donate_hunter/resources/` 작성
+- `daangn_donate_hunter/scraping/` 작성
+- `daangn_donate_hunter/storage/` 작성
+- `daangn_donate_hunter/utils/` 작성
+- `bot.py`를 `bot/handlers.py`로 이동
+- `config.py`를 `core/config.py`로 이동
+- `models.py`를 `core/models.py`로 이동
+- `daangn_query.py`를 `core/query.py`로 이동
+- `daangn_scraper.py`를 `scraping/daangn.py`로 이동
+- `proxy.py`를 `scraping/proxy.py`로 이동
+- `user_agents.py`를 `scraping/user_agents.py`로 이동
+- `storage.py`를 `storage/json_store.py`로 이동
+- `notifier.py`를 `notifications/telegram.py`로 이동
+- `monitor.py`를 `monitoring/donation.py`로 이동
+- `logging_config.py`를 `utils/logging_config.py`로 이동
+- 각 하위 폴더 `__init__.py` 작성
+- 내부 import 경로 수정
+- `pyproject.toml` package find 설정 수정
+- README 코드 구조 설명 추가
+
+- 내부 분류 검증 실행
+- `python -m compileall -q main.py daangn_donate_hunter` 실행
+- `import daangn_donate_hunter.main` 확인
+- `python -m daangn_donate_hunter scrape-areas-sample --start 295 --count 1 --delay 0` 실행
+- 샘플 수집 1건 성공 확인
+- 캐시 삭제
+
+- `daangn_donate_hunter/` 폴더 제거
+- `daangn_donate_hunter/bot`을 루트 `bot/`으로 이동
+- `daangn_donate_hunter/core`를 루트 `core/`로 이동
+- `daangn_donate_hunter/monitoring`을 루트 `monitoring/`으로 이동
+- `daangn_donate_hunter/notifications`를 루트 `notifications/`로 이동
+- `daangn_donate_hunter/resources`를 루트 `resources/`로 이동
+- `daangn_donate_hunter/scraping`을 루트 `scraping/`으로 이동
+- `daangn_donate_hunter/storage`를 루트 `storage/`로 이동
+- `daangn_donate_hunter/utils`를 루트 `utils/`로 이동
+- `daangn_donate_hunter/` 삭제
+- 루트 `main.py`를 실제 진입점으로 재작성
+- `main.py`에서 `from bot import DaangnBot` 사용
+- `main.py`에서 `from core import load_settings` 사용
+- `main.py`에서 `from monitoring import DonationMonitor` 사용
+- `main.py`에서 `from notifications import TelegramNotifier` 사용
+- `main.py`에서 `from scraping import DaangnScraper, ProxyRotator, UserAgentManager` 사용
+- `main.py`에서 `from storage import JsonStore` 사용
+- `main.py`에서 `from utils import configure_logging` 사용
+- 패키지 내부 상대 import를 루트 하위 패키지 import로 수정
+- `pyproject.toml` entry point를 `main:main`으로 변경
+- `pyproject.toml` package find include를 루트 폴더 기준으로 변경
+- `resources/__init__.py` 작성
+- `resources/user-agents.txt` package-data 설정 작성
+- GitHub Actions compile 경로 수정
+- README 코드 구조를 최종 루트 구조로 수정
+
+- 최종 루트 구조 검증 실행
+- `Test-Path daangn_donate_hunter` 실행
+- `False` 확인
+- `rg "daangn_donate_hunter"` 실행
+- 남은 참조 없음 확인
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- `pyproject.toml` 파싱 확인
+- `import main` 확인
+- `from core import load_settings` 확인
+- `from scraping import DaangnScraper` 확인
+- `python main.py scrape-areas-sample --start 295 --count 1 --delay 0` 실행
+- `수집 동네 1개, last_area_number=295` 확인
+- 임시 데이터 폴더 삭제
+- Python 캐시 삭제
+- `__pycache__` 없음 확인
+- `*.pyc` 없음 확인
+
+- `code-history.md` 작성
+- 최초 서사형 히스토리 작성
+- 사용자 피드백 반영
+- 평면적인 순수 작업 로그 형식으로 재작성
+
+- Docker 배포 파일 작성
+- `Dockerfile` 작성
+- `.dockerignore` 작성
+- `docker-entrypoint.sh` 작성
+- Docker base image를 `python:3.11-slim-bookworm`으로 설정
+- Docker 작업 디렉터리를 `/app`으로 설정
+- Docker 런타임 데이터 경로를 `/data`로 설정
+- Docker 런타임 로그 경로를 `/data/user_activity.log`, `/data/error.log`로 설정
+- Docker 이미지에 `main.py` 복사 설정 작성
+- Docker 이미지에 `bot/` 복사 설정 작성
+- Docker 이미지에 `core/` 복사 설정 작성
+- Docker 이미지에 `monitoring/` 복사 설정 작성
+- Docker 이미지에 `notifications/` 복사 설정 작성
+- Docker 이미지에 `resources/` 복사 설정 작성
+- Docker 이미지에 `scraping/` 복사 설정 작성
+- Docker 이미지에 `storage/` 복사 설정 작성
+- Docker 이미지에 `utils/` 복사 설정 작성
+- Docker 이미지 빌드 중 `python -m pip install .` 실행 설정 작성
+- Docker entrypoint를 `/app/docker-entrypoint.sh`로 설정
+- Docker 기본 command를 `bot`으로 설정
+- `.dockerignore`에 `.git` 제외 작성
+- `.dockerignore`에 `.env` 제외 작성
+- `.dockerignore`에 `data` 제외 작성
+- `.dockerignore`에 로그 파일 제외 작성
+- `.dockerignore`에 Python 캐시 제외 작성
+- `.dockerignore`에 빌드 산출물 제외 작성
+- `docker-entrypoint.sh`에서 `DATA_DIR` 기본값 `/data` 설정 작성
+- `docker-entrypoint.sh`에서 로그 파일 경로 기본값 설정 작성
+- `docker-entrypoint.sh`에서 데이터 디렉터리 생성 작성
+- `docker-entrypoint.sh`에서 로그 파일 생성 작성
+- `docker-entrypoint.sh`에서 인자가 없으면 `bot`으로 실행되도록 작성
+- `docker-entrypoint.sh`에서 `daangn-donate-hunter "$@"` 실행 작성
+- `docker-entrypoint.sh`에서 로그 경로 상위 디렉터리 생성 보강
+
+- `RPi3.yml` Docker Deploy 검증
+- `.github/workflows/RPi3.yml` 확인
+- 기존 Docker Deploy 블록이 주석 처리되어 있음을 확인
+- Docker Deploy 블록을 실제 실행 명령으로 변경
+- SSH 배포 스크립트에 `set -eu` 추가
+- SSH 배포 스크립트에 `docker --version` 추가
+- `git pull origin main`을 `git pull --ff-only origin main`으로 변경
+- 원격 `.env` 생성 후 `chmod 600 .env` 추가
+- Docker 이미지 빌드 명령 작성
+- 실행 명령: `docker build -t daangn-donate-hunter:latest .`
+- 기존 컨테이너 제거 명령 작성
+- 실행 명령: `docker rm -f daangn-donate-hunter || true`
+- Docker 컨테이너 실행 명령 작성
+- 실행 명령에 `--name daangn-donate-hunter` 추가
+- 실행 명령에 `--restart unless-stopped` 추가
+- 실행 명령에 `--env-file .env` 추가
+- 실행 명령에 `-v daangn-donate-hunter-data:/data` 추가
+- 실행 이미지 `daangn-donate-hunter:latest` 지정
+- 실행 command `bot` 지정
+- `RPi3.yml` YAML 파싱 검증 실행
+- Docker Deploy 필수 명령 문자열 포함 검증 실행
+- Docker 관련 파일 CRLF 없음 확인
+- 로컬 `docker --version` 확인
+- 로컬 `docker build -t daangn-donate-hunter:test .` 시도
+- Docker Desktop/Linux daemon 미실행으로 로컬 Docker build 실패 확인
+- Docker daemon 미실행 오류 기록
+- Docker build 실패가 코드 문법 문제가 아니라 로컬 daemon 연결 문제임 확인
+
+- requests SOCKS proxy 스크래핑 테스트 실행
+- `.env`의 프록시 값을 직접 출력하지 않도록 테스트 작성
+- `.env`에서 SOCKS5 proxy 설정 로드 확인
+- `ProxyRotator.from_env()` 사용 확인
+- `UserAgentManager('resources/user-agents.txt')` 사용 확인
+- `requests.get(..., proxies=proxies)` 사용
+- 첫 실행에서 `load_dotenv()` 자동 탐색 AssertionError 확인
+- `load_dotenv('.env')`로 경로 명시 수정
+- 샌드박스 네트워크 제한으로 SOCKS5 소켓 연결 차단 확인
+- 실제 사용자 환경 권한으로 SOCKS5 proxy 요청 재실행
+- 프록시 요청 성공 확인
+- 응답 상태 `200` 확인
+- 최종 URL 확인
+- HTML 길이 약 142KB 확인
+- 한글 출력 중 CP949 `UnicodeEncodeError` 확인
+- `PYTHONIOENCODING=utf-8` 설정 후 재실행
+- `requests` 응답 인코딩 추정 문제로 한글 mojibake 확인
+- `response.encoding = 'utf-8'` 적용 후 한글 H1 정상 확인
+- `/kr/buy-sell` 링크 샘플 확인
+- 테스트 후 Python 캐시 삭제
+
+- 인코딩 문제 검토
+- 저장소 JSON 읽기/쓰기가 `encoding="utf-8"`을 사용하는지 확인
+- 로그 파일이 `encoding="utf-8"`을 사용하는지 확인
+- User-Agent 파일 읽기가 `encoding="utf-8"`을 사용하는지 확인
+- 오류 로그 조회가 `read_text(encoding="utf-8")`를 사용하는지 확인
+- 당근 HTML 파싱이 `response.text`에 의존하고 있음을 확인
+- `requests`가 응답 인코딩을 잘못 추정하면 한글이 깨질 수 있음을 확인
+- 콘솔 stdout/stderr가 CP949일 때 한글 출력 오류 가능성 확인
+
+- 인코딩 보강 작성
+- `utils/encoding.py` 작성
+- `configure_process_encoding()` 작성
+- `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` 적용
+- `sys.stderr.reconfigure(encoding="utf-8", errors="replace")` 적용
+- `utils/__init__.py`에서 `configure_process_encoding` export 작성
+- `main.py`에서 프로그램 시작 시 `configure_process_encoding()` 호출 작성
+- `scraping/daangn.py`에서 `response.text` 직접 사용 제거
+- `scraping/daangn.py`에 `_decode_html()` 작성
+- 응답 encoding이 없으면 UTF-8로 디코딩하도록 작성
+- 응답 encoding이 `ISO-8859-1`이면 UTF-8로 디코딩하도록 작성
+- 응답 encoding이 `latin-1`이면 UTF-8로 디코딩하도록 작성
+- HTML 디코딩에 `errors="replace"` 적용
+- `fetch_latest_item()`에서 `_get_html()` 사용하도록 수정
+- `fetch_area_name()`에서 `_decode_html(response)` 사용하도록 수정
+- Dockerfile에 `PYTHONIOENCODING=UTF-8` 추가
+- Dockerfile에 `LANG=C.UTF-8` 추가
+- Dockerfile에 `LC_ALL=C.UTF-8` 추가
+
+- 인코딩 보강 검증 실행
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- fake `requests.Response` 생성
+- UTF-8 한글 HTML bytes 생성
+- response encoding을 `ISO-8859-1`로 설정
+- `_decode_html()` 호출
+- `서울특별시` 문자열 정상 디코딩 확인
+- `decode ok` 확인
+- `python main.py scrape-areas-sample --start 295 --count 1 --delay 0` 실행
+- `수집 동네 1개, last_area_number=295` 확인
+- 테스트 임시 데이터 폴더 삭제
+- Python 캐시 삭제
+- `cache clean` 확인
+
+- 컨테이너 실행 시 동네DB 즉시 수집 요구사항 확인
+- 수집 중단 조건 재확인
+- 중단 조건을 요청 번호와 응답 URL 번호 불일치로 확정
+- `python-telegram-bot` JobQueue `run_monthly` 지원 확인
+- `JobQueue.run_monthly` signature 확인
+- `monitoring/area_collection.py` 작성
+- `AreaDatabaseCollector` 작성
+- 동네DB 수집 중복 실행 방지용 `asyncio.Lock` 작성
+- `collect_from_next_number()` 작성
+- 수집 시작 번호를 `last_area_number + 1`로 계산하도록 작성
+- `_collect_until_mismatch()` 작성
+- 번호별 동네 이름 조회를 `asyncio.to_thread()`로 offload 작성
+- 10초에 1개씩 수집하도록 `asyncio.sleep(delay_seconds)` 작성
+- 수집 성공 시 `areas.json`에 즉시 저장하도록 작성
+- 수집 성공 시 `scrape_state.json`의 `last_area_number` 즉시 갱신하도록 작성
+- 요청 번호와 응답 URL 번호 불일치 시 `AreaNumberMismatch`로 수집 종료하도록 작성
+- 수집 종료 시 `last_area_number`를 마지막 정상 번호로 저장하도록 작성
+- 수집 실패 시 오류 로그 기록 후 다음 번호로 진행하도록 작성
+- 이미 수집 작업이 실행 중이면 새 실행을 건너뛰도록 작성
+- `monitoring/__init__.py`에서 `AreaDatabaseCollector` export 작성
+- `scraping/__init__.py`에서 `AreaNumberMismatch` export 작성
+- `core/config.py`에 `AREA_COLLECTION_DELAY_SECONDS` 설정 추가
+- `Settings.area_collection_delay_seconds` 작성
+- 기본 수집 간격 10초 설정
+- `main.py`에 `AreaDatabaseCollector` 생성 추가
+- `main.py`에 `area_collection_job()` 작성
+- `main.py`에 컨테이너/봇 시작 즉시 실행용 `run_once(..., when=0)` 등록
+- `main.py`에 매월 1일 00:00 실행용 `run_monthly()` 등록
+- 월간 스케줄 timezone을 `Asia/Seoul`로 설정
+- 기존 상품 모니터링 JobQueue와 동네DB 수집 JobQueue 병행 실행 작성
+- Docker 기본 command `bot` 실행 시 동네DB 수집이 함께 시작되도록 연결
+- README에 동네DB 자동 수집 설명 추가
+- README에 즉시 수집 시작 조건 작성
+- README에 10초 1개 수집 간격 작성
+- README에 매월 1일 00:00 정기 실행 작성
+- README에 `AREA_COLLECTION_DELAY_SECONDS` 설정 설명 작성
+- README에 수집 중단 조건 작성
+- 동네DB 자동 수집 컴파일 검증 실행
+- fake scraper 기반 동네DB 수집 테스트 작성
+- fake scraper에서 1, 2, 3번 동네 반환 설정
+- fake scraper에서 4번 `AreaNumberMismatch` 발생 설정
+- `AreaDatabaseCollector.collect_from_next_number()` 실행
+- `areas.json`에 테스트동 1~3 저장 확인
+- `last_area_number == 3` 확인
+- `area collector fake test ok` 확인
+- `import main` 확인
+- `from monitoring import AreaDatabaseCollector` 확인
+- `from scraping import AreaNumberMismatch` 확인
+
+- 컨테이너 재실행 시 동네DB 수집 재개 요구사항 확인
+- 최초 컨테이너 실행 시 `last_area_number=0`이면 1번부터 시작하도록 확인
+- 컨테이너 재실행 시 `/data/scrape_state.json`의 `last_area_number`를 기준으로 재개하도록 확인
+- `storage/json_store.py`에 `set_last_area_number()` 작성
+- `set_last_area_number()`에서 음수 방지용 `max(0, int(last_area_number))` 적용
+- `monitoring/area_collection.py`에서 `last_area_number`를 명시적으로 읽도록 수정
+- `monitoring/area_collection.py`에서 시작 번호를 `max(1, last_area_number + 1)`로 계산하도록 수정
+- 동네DB 수집 준비 로그에 `last_area_number`와 `start_number` 기록 추가
+- `AreaNumberMismatch` 발생 시 `upsert_areas({}, number - 1)` 대신 `set_last_area_number(number - 1)` 사용하도록 수정
+- 일반 스크래핑 오류 발생 시 번호를 넘기지 않고 현재 수집 실행을 종료하도록 수정
+- 동네 이름 파싱 실패 시 번호를 넘기지 않고 현재 수집 실행을 종료하도록 수정
+- 정상 수집된 번호만 `last_area_number`로 저장하는 정책 확정
+- README에 최초 실행 시 1번부터 시작한다고 기록
+- README에 컨테이너 재실행 시 마지막 정상 수집 번호 다음부터 재개한다고 기록
+- README에 Docker volume `daangn-donate-hunter-data:/data`가 `last_area_number`를 유지한다고 기록
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- fake scraper 기반 재개 테스트 작성
+- fake scraper 최초 실행에서 1, 2, 3번 동네 반환 설정
+- fake scraper 최초 실행에서 4번 `AreaNumberMismatch` 발생 설정
+- 최초 실행 후 `last_area_number == 3` 확인
+- 두 번째 collector 생성으로 컨테이너 재실행 상황 모사
+- 두 번째 실행이 4번부터 시작하는지 확인
+- 두 번째 실행에서 `AreaNumberMismatch` 후 `last_area_number == 3` 유지 확인
+- `area collector resume test ok` 확인
+- `import main` 확인
+- `from storage import JsonStore` 확인
+
+- 컨테이너 볼륨 JSON 비어 있음 문제 확인
+- `jsonisempty.txt` 확인
+- `/data/areas.json`이 `{}`인 상태 확인
+- `/data/scrape_state.json`의 `last_area_number`가 `0`인 상태 확인
+- `/data/error.log`가 비어 있는 상태 확인
+- `/data/users.json`에 사용자는 있으나 `regions`, `keywords`, `subscriptions`가 비어 있는 상태 확인
+- 동네 추가 실패 원인이 `areas.json` 비어 있음과 연결됨 확인
+- `agent-browser` skill 재확인
+- `agent-browser skills get core`를 `npx agent-browser`로 실행
+- `agent-browser` 실행 파일이 PATH에 없음을 확인
+- `npx agent-browser` fallback 사용
+- `agent-browser`로 `https://www.daangn.com/kr/buy-sell/s/?in=295` 열기
+- `?in=295` 최종 URL이 `https://www.daangn.com/kr/buy-sell/s/?in=295`임 확인
+- `?in=295` 페이지 title이 `서울특별시 금천구 가산동 중고거래 | 당근`임 확인
+- 현재 코드의 `AREA_TITLE_SELECTOR`가 `서울특별시 금천구 가산동 중고거래`를 반환함 확인
+- fallback `document.querySelector('h1')`도 `서울특별시 금천구 가산동 중고거래`를 반환함 확인
+- `agent-browser`로 `https://www.daangn.com/kr/buy-sell/s/?in=1` 열기
+- `?in=1` 페이지 title이 `서울특별시 종로구 종로1.2.3.4가동 중고거래 | 당근`임 확인
+- `?in=1` 최종 URL이 `https://www.daangn.com/kr/buy-sell/s/?in=%EC%A2%85%EB%A1%9C1-2-3-4%EA%B0%80%EB%8F%99-11`로 정규화됨 확인
+- `?in=1`에서 현재 코드의 `AREA_TITLE_SELECTOR`가 `서울특별시 종로구 종로1.2.3.4가동 중고거래`를 반환함 확인
+- `?in=1`에서 fallback `h1`도 `서울특별시 종로구 종로1.2.3.4가동 중고거래`를 반환함 확인
+- selector 문제가 아니라 요청 번호와 응답 URL 번호 불일치 중단 조건 때문에 1번에서 즉시 종료되는 문제로 판단
+- `agent-browser`로 `https://www.daangn.com/kr/buy-sell/s/?in=11` 열기
+- `?in=11` 최종 URL이 `https://www.daangn.com/kr/buy-sell/s/?in=11`임 확인
+- `?in=11` 페이지 title이 `서울특별시 종로구 종로1.2.3.4가동 중고거래 | 당근`임 확인
+- `?in=11`에서 현재 코드의 `AREA_TITLE_SELECTOR`가 `서울특별시 종로구 종로1.2.3.4가동 중고거래`를 반환함 확인
+- `?in=11`에서 fallback `h1`도 `서울특별시 종로구 종로1.2.3.4가동 중고거래`를 반환함 확인
+- `agent-browser`로 `https://www.daangn.com/kr/buy-sell/s/?in=12` 열기
+- `?in=12` 최종 URL이 `https://www.daangn.com/kr/buy-sell/s/?in=12`임 확인
+- `?in=12` 페이지 title이 `서울특별시 종로구 종로5.6가동 중고거래 | 당근`임 확인
+- 최초 수집 시작 번호를 환경 변수로 설정할 수 있도록 결정
+- `core/config.py`에 `area_collection_start_number` 설정 추가
+- `AREA_COLLECTION_START_NUMBER` 환경 변수 추가
+- `AREA_COLLECTION_START_NUMBER` 기본값을 `11`로 설정
+- `monitoring/area_collection.py`에 `initial_start_number` 인자 추가
+- `AreaDatabaseCollector`에서 `last_area_number > 0`이면 `last_area_number + 1`부터 시작하도록 유지
+- `AreaDatabaseCollector`에서 `last_area_number == 0`이면 `initial_start_number`부터 시작하도록 수정
+- 동네DB 수집 준비 로그에 `initial_start_number` 기록 추가
+- `main.py`에서 `AreaDatabaseCollector`에 `settings.area_collection_start_number` 전달
+- `main.py`의 `scrape-areas-sample` 기본 시작 번호도 동일한 최초 시작 번호 정책을 사용하도록 수정
+- `scrape-areas-sample --start` 도움말에 최초 실행 시 `AREA_COLLECTION_START_NUMBER` 사용 설명 추가
+- README 동네DB 자동 수집 설명 수정
+- README 최초 실행 시작 번호를 `AREA_COLLECTION_START_NUMBER` 기준으로 수정
+- README 최초 시작 번호 기본값 `11` 기록
+- README에 `?in=1`이 `...-11`로 정규화되는 이유와 중단 조건 관계 기록
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- fake collector 최초 시작 번호 테스트 작성/실행
+- fake collector에서 `last_area_number=0`이면 11번부터 시작함 확인
+- fake collector에서 11, 12번 저장 후 13번 `AreaNumberMismatch` 발생 확인
+- fake collector 최초 실행 후 `last_area_number == 12` 확인
+- fake collector 재실행 시 13번부터 다시 확인함 확인
+- fake collector 재실행 후 `last_area_number == 12` 유지 확인
+- 실제 당근 샘플 수집 테스트 실행
+- 임시 `DATA_DIR` 생성
+- 임시 `USER_ACTIVITY_LOG` 설정
+- 임시 `ERROR_LOG` 설정
+- `PYTHONIOENCODING=utf-8` 설정
+- `python main.py scrape-areas-sample --start 11 --count 1 --delay 0` 실행
+- `수집 동네 1개, last_area_number=11` 확인
+- 임시 `areas.json`에 `서울특별시 종로구 종로1.2.3.4가동: 11` 저장 확인
+- 임시 `scrape_state.json`에 `last_area_number: 11` 저장 확인
+- 임시 테스트 데이터 폴더 삭제
+
+- 동네DB 빈 JSON 문제 세부 진단 로그 보강
+- 컨테이너 볼륨 상태 파일명 `jsonisempty.txt` 확인
+- 컨테이너 볼륨 경로 `/data`에 `areas.json`, `error.log`, `scrape_state.json`, `user_activity.log`, `users.json` 존재 확인
+- `/data/areas.json` 내용이 `{}`인 상태 확인
+- `/data/scrape_state.json` 내용이 `{"latest_items": {}, "last_area_number": 0}`인 상태 확인
+- `/data/error.log` 내용이 비어 있는 상태 확인
+- `/data/user_activity.log` 내용이 비어 있는 상태 확인
+- `/data/users.json`에 `chat_id`가 저장되어 있으나 `regions`가 빈 배열임 확인
+- `/data/users.json`에 `keywords`가 빈 배열임 확인
+- `/data/users.json`에 `subscriptions`가 빈 배열임 확인
+- 텔레그램 봇 동네 추가 실패가 `areas.json` 빈 상태와 직접 관련됨 확인
+- 동네 추가 기능은 저장된 동네 DB에서 사용자 입력 동네를 검색하므로 `areas.json`이 비어 있으면 추가 가능한 동네를 찾을 수 없음을 확인
+- 기존 자동 수집 로직이 컨테이너 시작 즉시 실행되도록 되어 있음을 확인
+- 기존 자동 수집 시작 번호 계산식이 `max(1, last_area_number + 1)`임 확인
+- 기존 최초 실행 상태에서는 `last_area_number=0`이므로 `start_number=1`이 됨 확인
+- 기존 수집 중단 조건이 `AreaNumberMismatch`임 확인
+- 기존 `AreaNumberMismatch` 발생 조건이 요청 번호와 응답 URL의 `in` 번호 불일치임 확인
+- 기존 `DaangnScraper.fetch_area_name()`이 `response.url`을 `_response_matches_area_number()`로 검사함 확인
+- 기존 `_response_matches_area_number()`가 query string의 `in` 값 또는 URL path의 숫자 매칭을 확인함 확인
+- 기존 selector 후보가 `AREA_TITLE_SELECTOR`임 확인
+- 기존 selector fallback이 `soup.find("h1")`임 확인
+- selector 검증 목적을 실제 브라우저 DOM 기준으로 확정
+- `agent-browser` skill stub 확인
+- `agent-browser skills get core` 직접 실행 시 PATH에서 `agent-browser`를 찾지 못함 확인
+- `npx agent-browser skills get core` 실행
+- `npx agent-browser`로 core workflow 문서 확인
+- `npx agent-browser --session daangn-selector open "https://www.daangn.com/kr/buy-sell/s/?in=295"` 실행
+- `?in=295` 브라우저 세션 열기 성공
+- `?in=295` DOM 평가 스크립트 실행
+- `?in=295` DOM 평가 결과 `url` 값 확인
+- `?in=295` DOM 평가 결과 `url`이 `https://www.daangn.com/kr/buy-sell/s/?in=295`임 확인
+- `?in=295` DOM 평가 결과 `title` 값 확인
+- `?in=295` DOM 평가 결과 `title`이 `서울특별시 금천구 가산동 중고거래 | 당근`임 확인
+- `?in=295` DOM 평가 결과 `exact` 값 확인
+- `?in=295` DOM 평가 결과 `exact`가 `서울특별시 금천구 가산동 중고거래`임 확인
+- `?in=295` DOM 평가 결과 `fallback` 값 확인
+- `?in=295` DOM 평가 결과 `fallback`이 `서울특별시 금천구 가산동 중고거래`임 확인
+- `?in=295` DOM 평가 결과 `headings[0].tag`가 `H1`임 확인
+- `?in=295` DOM 평가 결과 `headings[0].text`가 `서울특별시 금천구 가산동 중고거래`임 확인
+- `?in=295`에서 현재 `AREA_TITLE_SELECTOR`가 정상 동작한다고 판단
+- `?in=295`에서 fallback `h1`도 정상 동작한다고 판단
+- `npx agent-browser --session daangn-selector open "https://www.daangn.com/kr/buy-sell/s/?in=1"` 실행
+- `?in=1` 브라우저 open 출력 확인
+- `?in=1` open 출력 title이 `서울특별시 종로구 종로1.2.3.4가동 중고거래 | 당근`임 확인
+- `?in=1` open 출력 URL이 `https://www.daangn.com/kr/buy-sell/s/?in=1`로 표시됨 확인
+- `?in=1` DOM 평가 스크립트 실행
+- `?in=1` DOM 평가 결과 `url` 값 확인
+- `?in=1` DOM 평가 결과 최종 `url`이 `https://www.daangn.com/kr/buy-sell/s/?in=%EC%A2%85%EB%A1%9C1-2-3-4%EA%B0%80%EB%8F%99-11`임 확인
+- `?in=1` DOM 평가 결과 최종 URL의 실제 동네 번호가 `11`로 정규화됨 확인
+- `?in=1` DOM 평가 결과 `title`이 `서울특별시 종로구 종로1.2.3.4가동 중고거래 | 당근`임 확인
+- `?in=1` DOM 평가 결과 `exact`가 `서울특별시 종로구 종로1.2.3.4가동 중고거래`임 확인
+- `?in=1` DOM 평가 결과 `fallback`이 `서울특별시 종로구 종로1.2.3.4가동 중고거래`임 확인
+- `?in=1`에서도 selector가 동네 제목을 정상 추출함 확인
+- `?in=1`에서 selector가 정상이어도 URL 번호 불일치가 발생함 확인
+- 기존 `fetch_area_name(1)`은 selector까지 도달하기 전 URL 번호 검사에서 `AreaNumberMismatch`를 발생시킬 수 있음을 확인
+- 기존 자동 수집은 `1` 요청 후 응답 URL이 `...-11`로 정규화되어 번호 불일치로 종료되는 흐름임 확인
+- 기존 자동 수집은 1번에서 종료되므로 `areas.json`에 첫 동네를 저장하지 못하는 흐름임 확인
+- 기존 자동 수집은 1번에서 종료되므로 `last_area_number`가 `0`으로 유지되는 흐름임 확인
+- `error.log`가 비어 있을 수 있는 이유가 `AreaNumberMismatch`를 정상 종료 조건으로 처리하기 때문임 확인
+- selector 문제보다 초기 시작 번호와 URL 정규화 중단 조건의 조합이 원인이라고 결론
+- `npx agent-browser --session daangn-selector open "https://www.daangn.com/kr/buy-sell/s/?in=11"` 실행
+- `?in=11` 브라우저 open 출력 title이 `서울특별시 종로구 종로1.2.3.4가동 중고거래 | 당근`임 확인
+- `?in=11` 브라우저 open 출력 URL이 `https://www.daangn.com/kr/buy-sell/s/?in=11`임 확인
+- `?in=11` DOM 평가 결과 `url`이 `https://www.daangn.com/kr/buy-sell/s/?in=11`임 확인
+- `?in=11` DOM 평가 결과 `title`이 `서울특별시 종로구 종로1.2.3.4가동 중고거래 | 당근`임 확인
+- `?in=11` DOM 평가 결과 `exact`가 `서울특별시 종로구 종로1.2.3.4가동 중고거래`임 확인
+- `?in=11` DOM 평가 결과 `fallback`이 `서울특별시 종로구 종로1.2.3.4가동 중고거래`임 확인
+- `?in=11`은 요청 번호와 응답 URL 번호가 일치하므로 현 중단 조건을 통과할 수 있음을 확인
+- `npx agent-browser --session daangn-selector open "https://www.daangn.com/kr/buy-sell/s/?in=12"` 실행
+- `?in=12` 브라우저 open 출력 title이 `서울특별시 종로구 종로5.6가동 중고거래 | 당근`임 확인
+- `?in=12` 브라우저 open 출력 URL이 `https://www.daangn.com/kr/buy-sell/s/?in=12`임 확인
+- `11` 다음 번호 `12`도 요청 번호와 응답 URL 번호가 일치함 확인
+- 최초 시작 번호 기본값 후보를 `11`로 결정
+- 중단 조건 자체는 유지하기로 결정
+- 재실행 재개 기준인 `last_area_number` 정책은 유지하기로 결정
+- 최초 컨테이너 실행과 컨테이너 재실행을 분리하기로 결정
+- 최초 실행은 `last_area_number == 0`으로 판정하기로 결정
+- 재실행은 `last_area_number > 0`으로 판정하기로 결정
+- 최초 실행 시작 번호를 코드 상수로 고정하지 않고 환경 변수로 노출하기로 결정
+- 환경 변수 이름을 `AREA_COLLECTION_START_NUMBER`로 결정
+- `AREA_COLLECTION_START_NUMBER` 기본값을 `11`로 결정
+- 운영자가 당근 번호 정책 변경 시 `.env`만 수정할 수 있도록 설계
+- `core/config.py`의 `Settings`에 `area_collection_start_number: int = 11` 추가
+- `core/config.py`의 `load_settings()`에 `area_collection_start_number=int(os.getenv("AREA_COLLECTION_START_NUMBER", "11"))` 추가
+- `monitoring/area_collection.py`의 `AreaDatabaseCollector.__init__()`에 `initial_start_number: int = 11` 추가
+- `monitoring/area_collection.py`에서 `self.initial_start_number = max(1, initial_start_number)` 적용
+- `initial_start_number`가 0 이하로 들어와도 최소 1 이상이 되도록 방어 처리
+- `monitoring/area_collection.py`의 `collect_from_next_number()` 시작 번호 계산식을 변경
+- 변경 전 시작 번호 계산식 `max(1, last_area_number + 1)` 확인
+- 변경 후 시작 번호 계산식 `last_area_number + 1 if last_area_number > 0 else self.initial_start_number` 적용
+- `last_area_number=0`이면 `start_number=11`이 되도록 수정
+- `last_area_number=11`이면 `start_number=12`가 되도록 수정
+- `last_area_number=295`이면 `start_number=296`이 되도록 기존 재개 동작 유지
+- 동네DB 수집 준비 로그 메시지에 `initial_start_number` 추가
+- 수집 준비 로그가 `last_area_number`, `start_number`, `initial_start_number`를 모두 남기도록 수정
+- `main.py`의 `run_bot()`에서 `AreaDatabaseCollector` 생성 시 `initial_start_number=settings.area_collection_start_number` 전달
+- `main.py`의 `run_area_scrape_sample()`에서도 시작 번호 정책을 자동 수집과 맞춤
+- `run_area_scrape_sample()`에서 `settings`를 실제 변수로 받도록 수정
+- `run_area_scrape_sample()`에서 `last_area_number = store.get_last_area_number()` 추가
+- `run_area_scrape_sample()`에서 `--start`가 있으면 명시 시작 번호를 우선하도록 유지
+- `run_area_scrape_sample()`에서 `--start`가 없고 `last_area_number > 0`이면 마지막 번호 다음부터 시작하도록 수정
+- `run_area_scrape_sample()`에서 `--start`가 없고 `last_area_number == 0`이면 `settings.area_collection_start_number`부터 시작하도록 수정
+- `main.py`의 `scrape-areas-sample --start` help 문구 수정
+- `README.md`의 동네DB 자동 수집 설명에서 최초 실행 시작 번호 설명 수정
+- `README.md`에 `AREA_COLLECTION_START_NUMBER` 기본값 `11` 기록
+- `README.md`에 컨테이너 재실행 시 `/data/scrape_state.json` 기준 재개 설명 유지
+- `README.md`에 수집 간격 `AREA_COLLECTION_DELAY_SECONDS` 설명 유지
+- `README.md`에 매월 1일 00:00 정기 실행 설명 유지
+- `README.md`에 요청 번호와 응답 URL 번호 불일치 중단 조건 설명 유지
+- `README.md`에 `?in=1`이 `...-11`로 정규화되는 현재 당근 동작 기록
+- `README.md`에 현 중단 조건을 유지하려면 최초 시작 번호를 `11`로 두는 것이 안전하다고 기록
+- 코드 수정 후 `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- 컴파일 검증 통과 확인
+- fake collector 검증 스크립트 작성
+- fake collector 검증에서 임시 디렉터리 생성
+- fake collector 검증에서 `JsonStore`를 임시 JSON 경로로 생성
+- fake collector 검증에서 `FakeScraper.calls`로 호출 번호 기록
+- fake collector 검증에서 11번 요청 시 `테스트동11` 반환
+- fake collector 검증에서 12번 요청 시 `테스트동12` 반환
+- fake collector 검증에서 13번 요청 시 `AreaNumberMismatch('stop')` 발생
+- fake collector 검증에서 `AreaDatabaseCollector(initial_start_number=11, delay_seconds=0)` 생성
+- fake collector 검증에서 최초 실행 호출 번호가 `[11, 12, 13]`임 확인
+- fake collector 검증에서 최초 실행 후 `store.get_last_area_number() == 12` 확인
+- fake collector 검증에서 두 번째 collector 생성으로 컨테이너 재실행 상황 모사
+- fake collector 검증에서 재실행 호출 번호가 `[13]`임 확인
+- fake collector 검증에서 재실행 후 `store.get_last_area_number() == 12` 유지 확인
+- fake collector 검증 출력 `area collector initial start/resume test ok` 확인
+- 실제 당근 샘플 수집 검증 시작
+- 실제 검증용 임시 `DATA_DIR` 생성
+- 실제 검증용 임시 `USER_ACTIVITY_LOG` 설정
+- 실제 검증용 임시 `ERROR_LOG` 설정
+- 실제 검증용 `PYTHONIOENCODING=utf-8` 설정
+- 실제 검증 명령 `python main.py scrape-areas-sample --start 11 --count 1 --delay 0` 실행
+- 실제 검증 출력 `수집 동네 1개, last_area_number=11` 확인
+- 실제 검증 `areas.json` 출력 확인
+- 실제 검증 `areas.json`에 `"서울특별시 종로구 종로1.2.3.4가동": "11"` 저장 확인
+- 실제 검증 `scrape_state.json` 출력 확인
+- 실제 검증 `scrape_state.json`에 `"last_area_number": 11` 저장 확인
+- 실제 검증 임시 디렉터리 삭제
+- 실제 검증 임시 환경 변수 제거
+- `npx agent-browser --session daangn-selector close` 실행
+- agent-browser 브라우저 세션 종료 확인
+- Python `__pycache__` 디렉터리 삭제
+- Python `*.pyc` 파일 삭제
+- Python `*.pyo` 파일 삭제
+- 캐시 정리 출력 `cache clean` 확인
+- 캐시 정리 후 `__pycache__` 잔여 없음 확인
+- 캐시 정리 후 `*.pyc`, `*.pyo` 잔여 없음 확인
+- 이번 수정으로 컨테이너 최초 실행 시 동네DB 수집이 `11`부터 시작하도록 변경됨 확인
+- 이번 수정으로 컨테이너 재실행 시 처음부터 다시 수집하지 않고 마지막 정상 번호 다음부터 시작하는 동작 유지 확인
+- 이번 수정으로 selector fallback 동작은 변경하지 않음 확인
+- 이번 수정으로 수집 중단 조건은 변경하지 않음 확인
+- 이번 수정으로 `last_area_number` 저장 정책은 정상 수집 번호 기준으로 유지 확인
+- 이번 수정으로 운영 환경에서 필요 시 `.env`의 `AREA_COLLECTION_START_NUMBER`로 최초 seed를 조정할 수 있음 확인
+
+- 가장 최근 커밋 확인
+- `git log -1 --stat --decorate --oneline` 실행
+- 최근 커밋 해시가 `a395eaf`임 확인
+- 최근 커밋 전체 해시가 `a395eaf9ff4cf716cb61c70fe0d0798639882470`임 확인
+- 최근 커밋 branch가 `main`임 확인
+- 최근 커밋이 `origin/main`, `origin/HEAD`와 동일함 확인
+- 최근 커밋 메시지가 `Add NoCookieSession class to manage requests without cookies`임 확인
+- 최근 커밋 작성자가 `ELSAPHABA <sb07907@naver.com>`임 확인
+- 최근 커밋 작성 시간이 `Wed Jun 10 18:03:42 2026 +0900`임 확인
+- 최근 커밋 반영 파일이 `scraping/daangn.py` 1개임 확인
+- 최근 커밋 변경량이 20 insertions, 8 deletions임 확인
+- `git show --patch -- scraping/daangn.py` 실행
+- 최근 커밋 diff 확인
+- `scraping/daangn.py`에 `NoCookieSession` 클래스가 추가됨 확인
+- `NoCookieSession`이 `requests.Session`을 상속하도록 작성됨 확인
+- `NoCookieSession.prepare_request()` override 확인
+- `NoCookieSession.prepare_request()`에서 `request.cookies = {}`를 설정하도록 작성됨 확인
+- `NoCookieSession.prepare_request()`에서 `super().prepare_request(request)` 호출 후 prepared request를 생성함 확인
+- `NoCookieSession.prepare_request()`에서 `prepared.headers.pop("Cookie", None)`로 prepared request의 `Cookie` 헤더를 제거함 확인
+- `NoCookieSession.prepare_request()`가 cookie 제거된 prepared request를 반환함 확인
+- `NoCookieSession.send()` override 확인
+- `NoCookieSession.send()`에서 `request.headers.pop("Cookie", None)`로 전송 직전 `Cookie` 헤더를 다시 제거함 확인
+- `NoCookieSession.send()`에서 `super().send(request, **kwargs)`를 호출해 실제 요청을 전송함 확인
+- `DaangnScraper.__init__()`에서 `self.session = requests.Session()` 제거됨 확인
+- 기존 구조가 스크래퍼 인스턴스 하나에 `requests.Session` 하나를 보관하는 방식이었음을 확인
+- 기존 구조에서는 같은 `DaangnScraper` 인스턴스의 연속 요청이 session cookie jar의 영향을 받을 수 있었음을 확인
+- 기존 구조에서는 동네DB 수집 요청과 상품 탐지 요청이 같은 scraper/session을 공유할 수 있었음을 확인
+- 기존 구조에서는 이전 요청에서 받은 cookie가 다음 당근 요청에 자동 포함될 가능성이 있었음을 확인
+- 기존 구조에서는 cookie에 따른 지역/세션/리다이렉트 영향이 다음 스크래핑 결과에 섞일 수 있었음을 확인
+- 최근 커밋에서 `_request_with_retry()`가 요청마다 `with NoCookieSession() as session:`을 생성하도록 수정됨 확인
+- 최근 커밋에서 `session.get(...)` 호출은 `NoCookieSession` 인스턴스를 통해 수행되도록 수정됨 확인
+- 최근 커밋에서 각 retry attempt마다 새 `NoCookieSession`을 사용하도록 수정됨 확인
+- 최근 커밋에서 요청 완료 후 context manager가 session을 닫도록 수정됨 확인
+- 최근 커밋에서 요청 간 cookie jar가 공유되지 않도록 수정됨 확인
+- 최근 커밋에서 prepared request 단계와 send 단계 양쪽에서 `Cookie` 헤더를 제거하도록 이중 방어 적용됨 확인
+- 최근 커밋에서 명시적으로 전달된 request cookies도 `request.cookies = {}`로 비우도록 처리됨 확인
+- 최근 커밋에서 외부 proxy 설정 로직은 유지됨 확인
+- 최근 커밋에서 User-Agent header 설정 로직은 유지됨 확인
+- 최근 커밋에서 timeout 계산 로직은 유지됨 확인
+- 최근 커밋에서 `allow_redirects=True` 설정은 유지됨 확인
+- 최근 커밋에서 `response.raise_for_status()` 호출은 유지됨 확인
+- 최근 커밋에서 1회 retry 흐름은 유지됨 확인
+- 최근 커밋에서 HTML 디코딩 로직은 변경하지 않음 확인
+- 최근 커밋에서 상품 selector 로직은 변경하지 않음 확인
+- 최근 커밋에서 동네 제목 selector 로직은 변경하지 않음 확인
+- 최근 커밋에서 `AreaNumberMismatch` 중단 조건은 변경하지 않음 확인
+- 최근 커밋에서 `fetch_latest_item()` 호출 경로는 `_get_html()`을 통해 새 독립 요청을 사용하게 됨 확인
+- 최근 커밋에서 `fetch_area_name()` 호출 경로는 `_request_with_retry()`를 통해 새 독립 요청을 사용하게 됨 확인
+- 최근 커밋으로 상품 탐지 스크래핑 요청이 이전 요청 cookie의 영향을 받지 않도록 수정됨 확인
+- 최근 커밋으로 동네DB 수집 스크래핑 요청이 이전 요청 cookie의 영향을 받지 않도록 수정됨 확인
+- 최근 커밋으로 구독별 반복 탐지에서 다른 구독의 cookie 상태가 다음 구독 요청에 전파되지 않도록 수정됨 확인
+- 최근 커밋으로 월간 동네DB 수집과 주기 상품 모니터링 요청이 cookie jar를 공유하지 않도록 수정됨 확인
+- 최근 커밋으로 당근 응답의 `Set-Cookie` 값이 다음 요청에 자동 재사용되지 않도록 수정됨 확인
+- 최근 커밋으로 지역 정규화, 사용자 세션, 브라우징 이력성 cookie가 스크래핑 결과에 영향을 줄 가능성을 낮춤 확인
+- 최근 커밋으로 스크래핑 요청 독립성 강화 목적 달성 확인
+- 최근 커밋 기록을 `code-history.md`에 상세 로그 형식으로 추가
+
+- 동네DB 스크래핑 중단 조건 변경 요구사항 확인
+- 기존 중단 조건이 요청 번호와 응답 URL 번호 1회 불일치 시 즉시 중단임 확인
+- 기존 `DaangnScraper.fetch_area_name()`에서 URL 번호 불일치 시 `AreaNumberMismatch`를 발생시키는 구조 확인
+- 기존 `AreaDatabaseCollector._collect_until_mismatch()`에서 `AreaNumberMismatch`를 받으면 즉시 `return`하는 구조 확인
+- 중단 조건을 1회 불일치에서 30회 연속 불일치로 변경하기로 결정
+- 연속 불일치 중 정상 동네 번호를 만나면 불일치 카운터를 0으로 초기화하도록 결정
+- `core/config.py`에 `area_collection_mismatch_stop_threshold` 설정 추가
+- `AREA_COLLECTION_MISMATCH_STOP_THRESHOLD` 환경 변수 추가
+- `AREA_COLLECTION_MISMATCH_STOP_THRESHOLD` 기본값을 `30`으로 설정
+- `Settings.area_collection_start_number` dataclass 기본값을 실제 환경 기본값과 맞춰 `11`로 정정
+- `monitoring/area_collection.py`의 `AreaDatabaseCollector.__init__()`에 `mismatch_stop_threshold` 인자 추가
+- `mismatch_stop_threshold`가 1 미만으로 들어와도 최소 1로 보정하도록 `max(1, mismatch_stop_threshold)` 적용
+- 동네DB 수집 준비 로그에 `mismatch_stop_threshold` 출력 추가
+- `_collect_until_mismatch()`에 `consecutive_mismatch_count` 변수 추가
+- 수집 시작 시 `consecutive_mismatch_count = 0`으로 초기화
+- `AreaNumberMismatch` 발생 시 즉시 종료하지 않고 `consecutive_mismatch_count += 1` 하도록 수정
+- `AreaNumberMismatch` 발생 시 `[동네DB 수집 불일치]` 로그를 남기도록 수정
+- 불일치 로그에 `number`, `consecutive_mismatch_count`, `threshold`, `reason`을 기록하도록 수정
+- `consecutive_mismatch_count`가 threshold 미만이면 다음 번호로 계속 진행하도록 수정
+- 정상 동네 이름을 수집하면 `consecutive_mismatch_count = 0`으로 초기화하도록 수정
+- 정상 수집 시 기존처럼 `areas.json`에 동네명과 번호를 저장하도록 유지
+- 정상 수집 시 기존처럼 `scrape_state.json`의 `last_area_number`를 정상 수집 번호로 갱신하도록 유지
+- 30회 연속 불일치에 도달하면 `store.set_last_area_number(number)`로 마지막 확인 번호를 저장하도록 수정
+- 30회 연속 불일치에 도달하면 `[동네DB 수집 종료]` 로그를 남기도록 수정
+- 종료 로그에 `stop_number`, `collected`, `consecutive_mismatch_count`를 기록하도록 수정
+- 일반 예외 발생 시 오류 로그 기록 후 현재 수집 실행을 종료하는 기존 정책 유지
+- 동네 이름 selector 실패 시 오류 로그 기록 후 현재 수집 실행을 종료하는 기존 정책 유지
+- `main.py`에서 `AreaDatabaseCollector` 생성 시 `settings.area_collection_mismatch_stop_threshold` 전달
+- README 동네DB 자동 수집 중단 조건 설명 수정
+- README 중단 조건을 요청 번호와 응답 URL 번호 30회 연속 불일치로 수정
+- README에 `AREA_COLLECTION_MISMATCH_STOP_THRESHOLD`로 threshold 조정 가능함 기록
+- README에 컨테이너 재실행 기준을 마지막 수집/확인 번호 다음부터 재개한다고 수정
+- README에 마지막 수집/확인 번호가 `scrape_state.json`에 저장된다고 수정
+- README에 불일치 중 정상 동네 번호를 만나면 연속 불일치 횟수가 0으로 초기화됨 기록
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- 컴파일 검증 통과 확인
+- 30회 연속 불일치 정책 fake collector 테스트 작성
+- fake collector에서 11번 정상 반환 설정
+- fake collector에서 12번 불일치 발생 설정
+- fake collector에서 13번 불일치 발생 설정
+- fake collector에서 14번 정상 반환 설정
+- fake collector에서 14번 정상 반환 시 연속 불일치 카운터가 초기화되는 흐름 검증
+- fake collector에서 15번부터 44번까지 30회 연속 불일치 발생 설정
+- fake collector 호출 앞부분이 `[11, 12, 13, 14]`인지 확인
+- fake collector 총 호출 수가 34회인지 확인
+- fake collector 마지막 호출 번호가 44번인지 확인
+- fake collector 종료 후 `last_area_number == 44` 확인
+- fake collector 검증 출력 `area mismatch threshold test ok` 확인
+- 이번 수정으로 1회 불일치 시 즉시 중단하지 않도록 변경됨 확인
+- 이번 수정으로 30회 연속 불일치 시에만 수집이 종료되도록 변경됨 확인
+- 이번 수정으로 불일치 구간 중 정상 번호를 만나면 연속 불일치 횟수가 초기화되도록 변경됨 확인
+
+- 동네DB 수집 중단 조건 변경 정리
+- 변경 전 정책: 요청 번호와 응답 URL 번호가 1회 불일치하면 즉시 수집 종료
+- 변경 후 정책: 요청 번호와 응답 URL 번호가 30회 연속 불일치하면 수집 종료
+- 변경 후 정책: 연속 불일치 중 정상 일치 번호를 만나면 연속 불일치 횟수 0으로 초기화
+- 변경 후 정책: 정상 수집된 동네는 즉시 `areas.json`에 저장
+- 변경 후 정책: 정상 수집 번호는 즉시 `scrape_state.json`의 `last_area_number`에 저장
+- 변경 후 정책: 30회 연속 불일치로 종료되면 마지막 확인 번호를 `last_area_number`에 저장
+- 변경 후 효과: 중간에 비어 있거나 리다이렉트되는 번호가 일부 있어도 수집을 계속 진행
+- 변경 후 효과: 긴 빈 번호 구간을 만나면 30회 연속 불일치 시 종료해 무한 수집 방지
+- 변경 후 효과: 컨테이너 재실행 시 마지막 수집/확인 번호 다음부터 재개
+- 설정 추가: `AREA_COLLECTION_MISMATCH_STOP_THRESHOLD`
+- 설정 기본값: `30`
+- 구현 파일: `core/config.py`
+- 구현 파일: `monitoring/area_collection.py`
+- 구현 파일: `main.py`
+- 문서 파일: `README.md`
+- 히스토리 파일: `code-history.md`
+- 검증 명령: `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils`
+- 검증 결과: 컴파일 통과
+- 검증 방식: fake collector로 2회 불일치 후 정상 일치 시 카운터 초기화 확인
+- 검증 방식: fake collector로 이후 30회 연속 불일치 시 종료 확인
+- 검증 결과: `area mismatch threshold test ok`
+
+- Ubuntu Docker 동네DB 수집 실패 보고서 확인
+- `ubuntu-error-report.md` 확인
+- 보고서에서 Ubuntu Docker 컨테이너가 정상 실행 중이었음을 확인
+- 보고서에서 컨테이너 `RestartCount=0`임 확인
+- 보고서에서 컨테이너가 재시작된 것이 아니라 pause 해제된 상태였음을 확인
+- 보고서에서 컨테이너 상태가 `Paused`였다가 `docker unpause daangn-donate-hunter`로 재개됐음을 확인
+- 보고서에서 컨테이너 재개 후 상태가 `Status=running`, `Paused=false`, `RestartCount=0`임 확인
+- 보고서에서 `/data/areas.json`이 `{}`로 유지된 상태 확인
+- 보고서에서 `/data/scrape_state.json`이 `{"latest_items": {}, "last_area_number": 0}` 상태였음 확인
+- 보고서에서 `user_activity.log`가 0 bytes였음 확인
+- 보고서에서 `error.log`가 0 bytes였음 확인
+- 보고서에서 `monitoring/area_collection.py`의 수집 루틴이 호출되지 않은 것으로 분석됨 확인
+- 보고서에서 수집 함수가 호출됐다면 최소한 `[동네DB 수집 준비]` 로그가 남아야 한다는 판단 확인
+- 보고서에서 로그가 0 bytes이므로 스크래핑 실패가 아니라 job callback 미호출로 판단됨 확인
+- 보고서에서 `main.py`의 `area-db-collector-on-start` 등록 방식이 원인으로 지목됨 확인
+- 보고서에서 기존 코드가 `application.job_queue.run_once(area_collection_job, when=0, name="area-db-collector-on-start")`로 시작 수집을 예약했음을 확인
+- 보고서에서 Ubuntu 로그 `area-db-collector-on-start tentatively added` 확인
+- 보고서에서 Ubuntu 로그 `Telegram getMe 완료` 확인
+- 보고서에서 Ubuntu 로그 `Telegram deleteWebhook 완료` 확인
+- 보고서에서 Ubuntu 로그 `Scheduler started` 확인
+- 보고서에서 Ubuntu 로그 `area-db-collector-on-start missed by 0:00:01.117925` 확인
+- 보고서에서 두 번째 시작 시점에도 `missed by 0:00:01.165792` 패턴이 반복됨 확인
+- 보고서에서 `when=0` 즉시 실행 job이 스케줄러 시작 전에 등록되는 구조임 확인
+- 보고서에서 `run_polling()` 중 Telegram `getMe`, `deleteWebhook` 초기 네트워크 작업이 먼저 수행됨 확인
+- 보고서에서 Telegram 초기화 작업 사이에 실행 예정 시간이 1초 이상 과거가 됨 확인
+- 보고서에서 APScheduler 3.10.4가 이를 misfire로 판단해 one-shot job을 실행하지 않고 제거한 것으로 분석됨 확인
+- 보고서에서 Windows Docker에서는 초기화 구간이 1초 미만이라 우연히 실행됐을 가능성이 높다고 분석됨 확인
+- 보고서에서 Ubuntu Docker에서는 초기화 구간이 약 1.1초라 misfire 한계에 걸렸다고 분석됨 확인
+- 보고서에서 컨테이너 OS 자체보다 시작 타이밍, 네트워크, 호스트 부하, 스케줄러 misfire 허용치 차이가 핵심이라고 분석됨 확인
+- 보고서에서 `scraping/daangn.py` 파싱 실패가 아니라 동네DB 수집 함수 자체가 호출되지 않았다고 결론 냄 확인
+- 보고서 기반 개선 방향 결정
+- 개선 방향: 시작 즉시 수집을 JobQueue `run_once(..., when=0)`에 의존하지 않도록 변경
+- 개선 방향: Telegram 초기화 이후 실행되는 `python-telegram-bot` `post_init` lifecycle hook 사용
+- 개선 방향: `post_init`에서 `AreaDatabaseCollector.collect_from_next_number()`를 백그라운드 task로 시작
+- 개선 방향: 동네DB 수집은 장시간 실행될 수 있으므로 `post_init`에서 직접 `await`하지 않고 `asyncio.create_task()`로 실행
+- 개선 방향: 시작 수집 task를 `application.bot_data`에 보관해 task 참조가 유지되도록 처리
+- 개선 방향: 시작 수집 task 완료 callback을 등록해 예외가 발생하면 오류 로그에 남기도록 처리
+- 개선 방향: 매월 1일 00:00 정기 수집 JobQueue 등록은 유지
+- 개선 방향: 중복 실행은 기존 `AreaDatabaseCollector` 내부 `asyncio.Lock`으로 방지
+- `main.py`에 `import asyncio` 추가
+- `main.py`에서 `AreaDatabaseCollector`를 `Application` 빌드 전에 생성하도록 구조 조정
+- `main.py`에 `start_area_collection(application: Application)` async 함수 추가
+- `start_area_collection()`에서 `asyncio.create_task(area_collector.collect_from_next_number(), name="area-db-collector-on-start")` 실행
+- `start_area_collection()`에서 생성한 task를 `application.bot_data["area_collection_start_task"]`에 저장
+- `start_area_collection()`에서 task에 `log_area_collection_task_result` done callback 추가
+- `main.py`에 `log_area_collection_task_result(task: asyncio.Task)` 함수 추가
+- `log_area_collection_task_result()`에서 task 취소 시 `[동네DB 수집 시작 작업] 취소됨` 로그를 남기도록 작성
+- `log_area_collection_task_result()`에서 task 예외 발생 시 `error_logger.exception("[동네DB 수집 시작 작업 실패]", exc_info=...)`로 traceback을 남기도록 작성
+- `main.py`에서 `Application.builder().token(...).post_init(start_area_collection).build()` 사용하도록 수정
+- `main.py`에서 기존 `application.job_queue.run_once(area_collection_job, when=0, name="area-db-collector-on-start")` 제거
+- `main.py`에서 `application.job_queue.run_monthly(...)` 정기 수집 등록은 유지
+- `main.py`에서 `application.job_queue.run_repeating(...)` 상품 모니터링 등록은 유지
+- `main.py`에서 `area_collection_job()`은 월간 수집 job callback으로 유지
+- `main.py`에서 `area-db-collector-on-start` 이름은 JobQueue job 이름이 아니라 asyncio task 이름으로 유지
+- 시작 수집 실행 시점 변경
+- 변경 전 시작 수집 실행 시점: 스케줄러 시작 전 `when=0`으로 예약
+- 변경 전 문제: Telegram 초기 네트워크 작업이 1초 이상 걸리면 APScheduler misfire로 one-shot job 제거
+- 변경 후 시작 수집 실행 시점: Telegram Application 초기화 후 `post_init` callback에서 직접 백그라운드 task 생성
+- 변경 후 효과: JobQueue 스케줄러의 1초 misfire 판단에 시작 수집이 영향받지 않음
+- 변경 후 효과: Ubuntu Docker처럼 초기 네트워크가 1초 이상 걸려도 시작 수집 task가 생성됨
+- 변경 후 효과: Windows Docker에서도 기존처럼 시작 직후 백그라운드 수집이 실행됨
+- 변경 후 효과: 컨테이너 OS별 초기화 타이밍 차이에 덜 민감해짐
+- 변경 후 효과: `areas.json`이 비어 있는 상태에서 시작 수집 job이 누락되는 문제를 방지
+- 변경 후 효과: 시작 수집과 월간 수집이 동시에 발생해도 collector lock이 중복 실행을 건너뜀
+- README 동네DB 자동 수집 설명 보강
+- README에 시작 수집이 Telegram 초기화 후 별도 백그라운드 작업으로 실행된다고 기록
+- README에 컨테이너 OS나 초기 네트워크 지연으로 JobQueue 즉시 실행 잡이 누락되는 문제를 피한다고 기록
+- `python-telegram-bot` ApplicationBuilder에 `post_init` 메서드가 있는지 확인
+- `Application.builder().post_init` 시그니처가 `Callable[[Application], Coroutine[Any, Any, None]]`임 확인
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- 컴파일 검증 통과 확인
+- `python -c "import main; print('import main ok')"` 실행
+- `import main ok` 확인
+- `main.py`에서 `post_init` 사용 확인
+- `main.py`에서 `asyncio.create_task` 사용 확인
+- `main.py`에서 `area_collection_start_task`가 `application.bot_data`에 저장됨 확인
+- `main.py`에서 `job_queue.run_once` 문자열이 남아 있지 않음 확인
+- `main.py`에서 `when=0` 문자열이 남아 있지 않음 확인
+- `main.py`에서 `run_monthly`는 유지됨 확인
+- `ubuntu-error-report.md`의 분석과 수정 방향이 일치함 확인
+- Ubuntu Docker 동네DB 수집 실패 원인이 코드의 OS별 파싱 문제가 아니라 시작 one-shot job misfire임을 기록
+- Ubuntu Docker 동네DB 수집 실패 개선 결과를 `code-history.md`에 상세 기록
+
+- 유저 등록 모니터링 job misfire 가능성 검토
+- 기존 유저 모니터링 job이 `application.job_queue.run_repeating()`으로 등록됨 확인
+- 기존 유저 모니터링 job의 `interval`이 `settings.scrape_interval_seconds`임 확인
+- 기존 유저 모니터링 job의 첫 실행 시점이 `first=5`임 확인
+- 기존 유저 모니터링 job은 동네DB 시작 수집의 `when=0` one-shot보다 misfire 위험이 낮음을 확인
+- 기존 유저 모니터링 job도 컨테이너 pause/unpause, 호스트 sleep, Docker/VM 지연, 이벤트 루프 지연 상황에서는 특정 회차 misfire 가능성이 있음을 확인
+- 기존 유저 모니터링 job은 repeating job이므로 one-shot처럼 영구적으로 사라지는 위험은 낮음을 확인
+- 기존 유저 모니터링 job은 구독 수 증가 또는 네트워크 지연으로 한 회차 실행 시간이 길어질 수 있음을 확인
+- 기존 유저 모니터링 job이 길어지면 다음 회차와 겹칠 수 있는 위험 확인
+- 유저 모니터링 job misfire 보완 방향 결정
+- 보완 방향: JobQueue `job_kwargs`에 `misfire_grace_time` 명시
+- 보완 방향: JobQueue `job_kwargs`에 `coalesce=True` 명시
+- 보완 방향: JobQueue `job_kwargs`에 `max_instances=1` 명시
+- 보완 방향: `DonationMonitor` 내부에 `asyncio.Lock` 추가
+- 보완 방향: 스케줄러 레벨과 애플리케이션 레벨 양쪽에서 중복 실행 방지
+- `python-telegram-bot` JobQueue `run_repeating()` 시그니처 확인
+- `run_repeating()`이 `job_kwargs` 인자를 지원함 확인
+- `run_monthly()`도 `job_kwargs` 인자를 지원함 확인
+- `core/config.py`에 `monitor_misfire_grace_seconds` 설정 추가
+- `MONITOR_MISFIRE_GRACE_SECONDS` 환경 변수 추가
+- `MONITOR_MISFIRE_GRACE_SECONDS` 기본값을 `300`으로 설정
+- `monitoring/donation.py`에서 `DonationMonitor.__init__()`에 `activity_logger` 인자 추가
+- `DonationMonitor`에 `self.activity_logger` 저장 추가
+- `DonationMonitor`에 `self._lock = asyncio.Lock()` 추가
+- `DonationMonitor.run_once()`에서 lock이 이미 잡혀 있으면 이번 실행을 건너뛰도록 수정
+- `DonationMonitor.run_once()`에서 중복 실행 건너뜀 로그 `[나눔 모니터링] 이전 실행이 진행 중이어서 이번 실행을 건너뜁니다.` 추가
+- 기존 모니터링 본문을 `DonationMonitor._run_once()`로 분리
+- `DonationMonitor.run_once()`가 lock 획득 후 `_run_once()`를 호출하도록 수정
+- `main.py`에서 `DonationMonitor(store, scraper, notifier, activity_logger, error_logger)`로 생성자 호출 수정
+- `main.py`의 `run_repeating()`에 `job_kwargs` 추가
+- `run_repeating()` `job_kwargs["misfire_grace_time"]`를 `settings.monitor_misfire_grace_seconds`로 설정
+- `run_repeating()` `job_kwargs["coalesce"]`를 `True`로 설정
+- `run_repeating()` `job_kwargs["max_instances"]`를 `1`로 설정
+- `misfire_grace_time=300`으로 5분 이내 지연된 회차는 실행 가능하도록 보완
+- `coalesce=True`로 컨테이너 pause/unpause 등으로 여러 회차가 밀렸을 때 한 번으로 합쳐 실행하도록 보완
+- `max_instances=1`로 APScheduler 레벨에서 같은 job의 동시 실행을 막도록 보완
+- `DonationMonitor` lock으로 애플리케이션 레벨에서도 중복 실행을 막도록 보완
+- README에 나눔 모니터링 섹션 추가
+- README에 모니터링 주기 `SCRAPE_INTERVAL_SECONDS` 기본값 60초 기록
+- README에 misfire 허용 시간 `MONITOR_MISFIRE_GRACE_SECONDS` 기본값 300초 기록
+- README에 이전 모니터링 회차가 실행 중이면 다음 회차를 건너뜀 기록
+- README에 지연 회차는 `coalesce=True`로 한 번만 실행한다고 기록
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- 컴파일 검증 통과 확인
+- `DonationMonitor` lock fake 테스트 작성
+- fake 테스트에서 임시 `JsonStore` 생성
+- fake 테스트에서 사용자 `1` 생성
+- fake 테스트에서 테스트 동네 `서울특별시 테스트구 테스트동:11` 추가
+- fake 테스트에서 느린 scraper `fetch_latest_item()` 작성
+- fake 테스트에서 `asyncio.gather(monitor.run_once(), monitor.run_once())`로 동시 실행 상황 모사
+- fake 테스트에서 lock으로 중복 실행이 건너뛰어져 scraper 호출이 1회만 발생함 확인
+- fake 테스트 출력 `donation monitor lock test ok` 확인
+- `load_settings()` 기본 `monitor_misfire_grace_seconds` 값 확인
+- 기본 `monitor_misfire_grace_seconds`가 `300`임 확인
+- 이번 수정으로 유저 등록 모니터링 job의 misfire 허용 시간이 명시됨 확인
+- 이번 수정으로 유저 등록 모니터링 job의 지연 회차가 누적 폭주하지 않도록 보완됨 확인
+- 이번 수정으로 유저 등록 모니터링 job의 중복 실행 가능성이 낮아짐 확인
+- 이번 수정으로 Ubuntu Docker pause/unpause, 초기 지연, 호스트 일시 정지 상황에서 모니터링 회차 누락 가능성을 줄임 확인
+
+- 운영 데이터 `areas.json`, `error.md`, `scrape_state.json` 기준으로 `number=83`에서 동네DB 수집 실패 후 재시도 없이 중단된 상황 확인
+- 기존 `monitoring/area_collection.py`의 `AreaDatabaseCollector._collect_until_mismatch()`에서 일반 예외 발생 시 오류 로그 작성 후 `return`하는 구조 확인
+- 기존 `monitoring/area_collection.py`에서 동네 이름 미검출 시 오류 로그 작성 후 `return`하는 구조 확인
+- 시작 수집 태스크가 실패로 종료되면 다음 월간 수집 전까지 같은 실패 지점에서 자동 재시도되지 않을 수 있음을 확인
+- 동네DB 수집 실패 시 실패한 `number`를 유지한 채 재시도하도록 정책 변경 결정
+- 실패 재시도 대기 시간 기본값을 60초로 결정
+- `monitoring/area_collection.py`의 `AreaDatabaseCollector.__init__()`에 `retry_delay_seconds: int = 60` 인자 추가
+- `AreaDatabaseCollector`에 `self.retry_delay_seconds = max(1, retry_delay_seconds)` 저장 추가
+- `collect_from_next_number()` 준비 로그에 `retry_delay_seconds` 출력 추가
+- `AreaDatabaseCollector._collect_until_mismatch()`에서 일반 예외 발생 시 `return` 대신 `_sleep_before_retry(number)` 후 `continue`하도록 수정
+- `AreaDatabaseCollector._collect_until_mismatch()`에서 동네 이름 미검출 시 `return` 대신 `_sleep_before_retry(number)` 후 `continue`하도록 수정
+- `AreaDatabaseCollector._sleep_before_retry()` 추가
+- `_sleep_before_retry()`에서 `[동네DB 수집 재시도 대기] number=%s retry_after_seconds=%s` 활동 로그 작성 후 `asyncio.sleep()` 실행하도록 작성
+- 실패 시 `number += 1`로 진행하지 않고 같은 번호에서 루프를 재시도하도록 확인
+- 실패 번호는 `scrape_state.json`의 `last_area_number`에 성공 번호로 기록되지 않으므로 프로세스 재시작 후에도 마지막 성공 번호 다음부터 재개됨 확인
+- `core/config.py`의 `Settings`에 `area_collection_retry_delay_seconds: int = 60` 추가
+- `core/config.py`의 `load_settings()`에 `AREA_COLLECTION_RETRY_DELAY_SECONDS` 환경 변수 추가
+- `AREA_COLLECTION_RETRY_DELAY_SECONDS` 기본값을 `60`으로 설정
+- `main.py`에서 `AreaDatabaseCollector` 생성 시 `retry_delay_seconds=settings.area_collection_retry_delay_seconds` 전달
+- README 동네DB 자동 수집 섹션에 실패 재시도 정책 추가
+- README에 스크래핑 실패 또는 동네 이름 미검출 시 실패한 번호에서 60초 후 재시도한다고 기록
+- README에 `AREA_COLLECTION_RETRY_DELAY_SECONDS`로 재시도 지연 시간을 조정할 수 있다고 기록
+- `python -m compileall main.py core monitoring scraping storage notifications bot utils` 실행
+- 컴파일 검증 통과 확인
+- fake 수집기 기반 재시도 검증 작성
+- fake store에서 `last_area_number=82` 설정
+- fake scraper에서 첫 `83` 요청은 `TimeoutError` 발생, 두 번째 `83` 요청은 정상 동네명 반환, `84` 요청은 `AreaNumberMismatch` 발생하도록 설정
+- fake collector에서 `retry_delay_seconds=1`, `delay_seconds=0`, `mismatch_stop_threshold=1`로 검증 실행
+- fake 검증 출력 `{'calls': [83, 83, 84], 'last': 84, 'areas': {'Area 83': '83'}}` 확인
+- fake 검증에서 실패 지점 `83`이 다시 호출됨 확인
+- 이번 수정으로 `number=83` 같은 일시적 타임아웃 실패가 발생해도 1분 후 같은 번호부터 재시도하도록 보완됨 확인
+
+- 유저별 탐지 동네 저장 구조 확인
+- `users.json`의 `regions`에는 `full_name`, `dong_name`, `code`가 함께 저장됨 확인
+- `users.json`의 `subscriptions`에도 `region.full_name`, `region.dong_name`, `region.code`, `detect_link`가 저장됨 확인
+- 실제 스크래핑 URL은 `core/query.py`의 `build_detect_link()`에서 `region.code`를 `in` query로 사용함 확인
+- 동네 번호 입력 기능은 JSON DB 개편 없이 `areas.json`의 기존 `주소 -> 번호` 구조를 역조회하면 구현 가능하다고 판단
+- `storage/json_store.py`의 `JsonStore.find_region()`에 숫자 입력 처리 추가
+- 숫자 입력 시 `needle.isdecimal()`로 번호 입력 여부를 판정하도록 작성
+- 번호 입력 시 `str(int(needle))`로 앞자리 0이 붙은 번호도 정규화하도록 작성
+- 번호 입력 시 `areas.json` 전체 항목에서 번호가 일치하는 동네를 찾아 `Region(name, code)`로 반환하도록 작성
+- `bot/handlers.py`의 탐지 동네 추가 안내 문구를 동네 주소 또는 동네 번호 입력 가능 문구로 수정
+- `bot/handlers.py`의 동네 추가 실패 문구를 동네 주소 또는 번호 없음 문구로 수정
+- fake `JsonStore` 번호 조회 검증 작성
+- fake `areas.json`에 `서울특별시 테스트구 테스트동:83` 저장
+- fake 검증에서 `store.find_region("83")`이 테스트 동네를 반환함 확인
+- fake 검증에서 `store.find_region("00083")`도 code `83`을 반환함 확인
+- fake 검증에서 번호로 찾은 동네를 `store.add_region()`에 전달해 기존 저장 구조가 유지됨 확인
+- fake 검증에서 저장된 `subscriptions[0].detect_link`가 `price=0__0&in=83`으로 끝남 확인
+- `python -m compileall bot storage core` 실행
+- 컴파일 검증 통과 확인
+
+- 동네 부분 검색 요구사항 확인
+- 예시 입력 `독산`처럼 풀 동네명이 아닌 일부 문자열을 입력했을 때 매칭 후보 목록을 안내해야 함 확인
+- 동네 추가 실패 시 `CHOOSING`으로 돌아가 `탐지 동네 설정` 메뉴가 되는 문제가 있음을 확인
+- 동네 추가 실패, 다중 후보, 이미 등록된 동네 입력 시에는 `ADD_REGION` 상태를 유지하기로 결정
+- `돌아가기` 버튼을 눌렀을 때만 동네 추가 입력 상태에서 설정 메뉴로 돌아가도록 정책 결정
+- `storage/json_store.py`에 `JsonStore.find_regions()` 추가
+- `JsonStore.find_region()`이 `find_regions()` 결과가 정확히 1개일 때만 단일 `Region`을 반환하도록 수정
+- `find_regions()`에서 빈 입력은 빈 목록을 반환하도록 작성
+- `find_regions()`에서 숫자 입력은 기존 번호 역조회 로직을 유지하도록 작성
+- `find_regions()`에서 정확한 full name 입력은 단일 후보를 반환하도록 작성
+- `find_regions()`에서 일반 문자열 입력은 동네명에 포함되는 모든 후보를 반환하도록 작성
+- `find_regions()`에서 공백 차이를 줄이기 위해 입력과 동네명 모두 공백 제거 비교도 수행하도록 작성
+- `bot/handlers.py`에 `region_input_keyboard()` 추가
+- `region_input_keyboard()`는 `돌아가기` 버튼만 표시하도록 작성
+- 동네 추가 진입 안내에서 `region_input_keyboard()`를 사용하도록 수정
+- `DaangnBot.add_region()`에서 `store.find_region()` 대신 `store.find_regions()`를 사용하도록 수정
+- 동네 추가 입력 매칭 결과가 0개이면 오류 안내 후 `ADD_REGION`을 반환하도록 수정
+- 동네 추가 입력 매칭 결과가 여러 개이면 후보 목록을 안내 후 `ADD_REGION`을 반환하도록 수정
+- 후보 목록 안내 문구를 `해당되는 동네가 N개 있습니다:` 형식으로 작성
+- 후보 목록은 메시지가 과도하게 길어지지 않도록 최대 20개까지 표시하도록 작성
+- 후보가 20개를 초과하면 `외 N개`를 추가로 표시하도록 작성
+- 후보 목록 안내 후 `추가하실 동네를 입력해 주세요.` 문구를 출력하도록 작성
+- 정확히 1개만 매칭되면 기존처럼 `store.add_region()`을 호출하도록 유지
+- 이미 탐지중인 동네이면 안내 후 `ADD_REGION`을 반환하도록 수정
+- 동네 추가 성공 시에만 기존처럼 `region_keyboard()`로 돌아가고 `CHOOSING`을 반환하도록 유지
+- `python -m compileall bot storage core` 실행
+- 컴파일 검증 통과 확인
+- fake `JsonStore` 부분 검색 검증 작성
+- fake `areas.json`에 `서울특별시 금천구 독산1동:83`, `서울특별시 금천구 독산 2동:84`, `서울특별시 금천구 가산동:85` 저장
+- fake 검증에서 `store.find_regions("독산")`이 code `83`, `84` 후보 2개를 반환함 확인
+- fake 검증에서 `store.find_region("독산")`은 다중 후보이므로 `None`을 반환함 확인
+- fake 검증에서 `store.find_region("독산1동")`은 code `83` 단일 후보를 반환함 확인
+- fake 검증에서 `store.find_region("83")`은 독산1동을 반환함 확인
+- fake 검증에서 없는 동네 검색은 빈 목록을 반환함 확인
+- 봇 핸들러 직접 호출 검증 작성
+- fake update/message 객체로 `DaangnBot.add_region()`을 직접 호출하도록 작성
+- 없는 동네 입력 시 `ADD_REGION` 상태를 유지함 확인
+- 없는 동네 응답에 `다시 입력해 주세요` 문구가 포함됨 확인
+- `독산` 입력 시 `ADD_REGION` 상태를 유지함 확인
+- `독산` 입력 응답에 `해당되는 동네가 2개 있습니다` 문구가 포함됨 확인
+- `독산1동` 입력 시 동네 추가 성공 후 `CHOOSING` 상태로 돌아감 확인
+- 동네 추가 성공 후 `users.json`의 저장된 region code가 `83`임 확인
+- 이번 수정으로 유저가 동네 번호, 정확한 동네명, 부분 동네명 검색을 모두 사용할 수 있게 됨 확인
+- 이번 수정으로 동네 추가 실패 또는 다중 후보 안내 후에도 바로 다시 입력할 수 있도록 보완됨 확인
+
+- 독산제1~4동 전체 탐지 설정 후 알림 미도착 원인 분석 요청 확인
+- `debugdata/users.json` 확인
+- `debugdata/users.json`에서 chat_id `5002639138` 유저의 `notification`이 `true`임 확인
+- `debugdata/users.json`에서 탐지 동네가 독산제1동 code `296`, 독산제2동 code `297`, 독산제3동 code `298`, 독산제4동 code `299`로 저장됨 확인
+- `debugdata/users.json`에서 키워드가 `전체`로 저장됨 확인
+- `debugdata/users.json`의 `subscriptions`에 `price=0__0&in=296~299` 구독 URL이 정상 생성되어 있음 확인
+- `debugdata/scrape_state.json` 확인
+- `debugdata/scrape_state.json`의 `latest_items`가 `{}` 상태임 확인
+- `debugdata/error.md` 확인
+- `debugdata/error.md`의 오류 296줄이 모두 `요청이 10초 내 완료되지 않았습니다` 타임아웃임 확인
+- 독산제1동 `in=296` 구독 스크래핑 실패 24회 확인
+- 독산제2동 `in=297` 구독 스크래핑 실패 28회 확인
+- 독산제3동 `in=298` 구독 스크래핑 실패 36회 확인
+- 독산제4동 `in=299` 구독 스크래핑 실패 36회 확인
+- 기존 `DonationMonitor._run_once()`에서 `fetch_latest_item()`이 `None`을 반환하면 로그 없이 `continue`하는 구조 확인
+- 기존 `DonationMonitor._run_once()`에서 첫 성공 스크래핑은 `previous`가 없으므로 기준값만 저장하고 알림은 보내지 않는 구조 확인
+- agent-browser skill 사용 지침 확인
+- `agent-browser skills get core` 실행
+- agent-browser로 `https://www.daangn.com/kr/buy-sell/s/?price=0__0&in=296` 열기
+- agent-browser snapshot에서 독산제1동 나눔 상품 링크들이 브라우저 렌더링 DOM에 노출됨 확인
+- agent-browser snapshot에서 첫 상품 링크가 `/kr/buy-sell/.../` 형태임 확인
+- 브라우저 DOM 기준으로 `#main-content a[href^="/kr/buy-sell/"]` 상품 후보가 다수 존재함 확인
+- 브라우저 DOM 기준으로 기존 긴 `PRODUCT_SELECTOR`가 현재 페이지에서 매칭은 됨 확인
+- `requests`로 동일 URL을 가져오면 status 200, HTML 응답을 받는 것 확인
+- `requests` 원본 HTML에는 실제 상품 slug와 상품 제목이 포함되지 않음 확인
+- 기존 `DaangnScraper.fetch_latest_item()` 직접 호출 시 `None`이 반환됨 확인
+- 기존 CSS selector 방식은 브라우저 렌더링 DOM에는 적용 가능하지만 `requests` 원본 HTML에는 적용할 상품 카드가 없어 실패함 확인
+- Playwright 없이 가능한 내부 API 확인 요청 확인
+- `requests` 원본 HTML의 script 확인
+- 원본 HTML이 Next.js `__NEXT_DATA__`가 아니라 Remix `window.__remixContext`를 포함함 확인
+- `window.__remixContext` JSON 파싱 가능함 확인
+- `window.__remixContext.state.loaderData.routes/kr.buy-sell.s`에 지역/필터 데이터와 `pow` 데이터가 포함됨 확인
+- `window.__remixContext`에는 실제 상품 목록이 포함되지 않음 확인
+- agent-browser 네트워크 요청 확인
+- 브라우저 렌더링 중 `GET /kr/api/v1/fleamarket/search` 요청이 발생함 확인
+- 내부 API URL이 `/kr/api/v1/fleamarket/search?region_id=296&price=0__0&uri=...&nonce=...&expires_at=...` 형태임 확인
+- 내부 API 응답이 JSON이고 `fleamarketArticles` 목록을 포함함 확인
+- 내부 API 응답 첫 상품에 `href`, `title`, `status`, `createdAt`, `boostedAt`, `region`, `price`, `thumbnail` 등이 포함됨 확인
+- 내부 API를 nonce 없이 호출하면 403 Forbidden 반환 확인
+- 내부 API를 잘못된 nonce로 호출하면 403 Forbidden 반환 확인
+- `/_remix/pow.worker-*.js` 확인
+- pow worker가 `sha256(f"{challenge}:{nonce}")` 값이 difficulty 개수만큼 `0`으로 시작하는 nonce를 찾는 구조임 확인
+- Python `hashlib.sha256`으로 nonce 계산 가능함 확인
+- difficulty `4` 기준 nonce 계산이 대략 0.016~0.093초 수준으로 가벼움 확인
+- `requests`만으로 `window.__remixContext` 파싱, pow nonce 계산, 내부 API 호출이 가능함 확인
+- 독산제1동 code `296` 내부 API 호출 성공 확인
+- 독산제2동 code `297` 내부 API 호출 성공 확인
+- 독산제3동 code `298` 내부 API 호출 성공 확인
+- 독산제4동 code `299` 내부 API 호출 성공 확인
+- Playwright 없이 `requests` 기반 내부 API 방식으로 스크래퍼를 전환하기로 결정
+- `scraping/daangn.py`에 `hashlib`, `json`, `Any`, `urlencode`, `DAANGN_ORIGIN` import 추가
+- 기존 상품 탐지용 `PRODUCT_SELECTOR` 제거
+- 기존 상품 링크 fallback 파서 `_fallback_product_link()` 제거
+- `DaangnScraper.fetch_latest_item()`을 HTML selector 방식에서 내부 API 방식으로 변경
+- `fetch_latest_item()`에서 한 번 뽑은 User-Agent를 페이지 요청과 API 요청에 동일하게 사용하도록 작성
+- `fetch_latest_item()`에서 검색 페이지 HTML을 가져온 뒤 Remix route 데이터를 추출하도록 작성
+- `fetch_latest_item()`에서 내부 API의 `fleamarketArticles` 첫 항목을 최신 상품으로 사용하도록 작성
+- `fetch_latest_item()`에서 `href` 또는 `id`를 `normalize_daangn_url()`로 정규화하도록 작성
+- `fetch_latest_item()`에서 title이 없으면 기존처럼 `나눔 상품` 기본값을 사용하도록 작성
+- `_request_with_retry()`에 `extra_headers`, `user_agent` 인자 추가
+- `_request_with_retry()`가 페이지 요청과 API 요청 모두 기존 프록시 로테이션 `self.proxy_rotator.requests_proxy()`를 그대로 사용하도록 유지
+- `_request_with_retry()`가 기존 timeout, allow_redirects, 1회 retry 흐름을 유지하도록 확인
+- `_extract_buy_sell_route_data()` 추가
+- `_extract_buy_sell_route_data()`가 `window.__remixContext`에서 `routes/kr.buy-sell.s` loader 데이터를 찾도록 작성
+- `_find_remix_context_script()` 추가
+- `_find_remix_context_script()`가 HTML script 중 `window.__remixContext` 포함 script를 찾도록 작성
+- `_extract_json_object()` 추가
+- `_extract_json_object()`가 JS assignment 뒤의 JSON 객체를 brace balancing으로 추출하도록 작성
+- `_fetch_fleamarket_articles()` 추가
+- `_fetch_fleamarket_articles()`가 pow challenge/difficulty로 nonce 계산 후 내부 API를 호출하도록 작성
+- `_build_fleamarket_search_params()` 추가
+- `_build_fleamarket_search_params()`가 `region_id`, `uri`, `nonce`, `expires_at` 필수 파라미터를 구성하도록 작성
+- `_build_fleamarket_search_params()`가 `search`, `category_id`, `price`, `only_on_sale` 필터를 currentFilters에서 API query 이름으로 매핑하도록 작성
+- `_solve_pow_nonce()` 추가
+- `_solve_pow_nonce()`가 `hashlib.sha256(f"{challenge}:{nonce}")` prefix 조건을 만족하는 nonce를 찾도록 작성
+- `python -m compileall scraping core monitoring` 실행
+- 컴파일 검증 통과 확인
+- 새 `fetch_latest_item()`으로 독산제1동 전체 탐지 URL `in=296` 상품 반환 확인
+- 새 `fetch_latest_item()`으로 독산제2동 전체 탐지 URL `in=297` 상품 반환 확인
+- 새 `fetch_latest_item()`으로 독산제3동 전체 탐지 URL `in=298` 상품 반환 확인
+- 새 `fetch_latest_item()`으로 독산제4동 전체 탐지 URL `in=299` 상품 반환 확인
+- 새 `fetch_latest_item()`으로 키워드 `의자` 탐지 URL 상품 반환 확인
+- 새 `fetch_latest_item()`으로 결과 없는 키워드 탐지 URL은 `None` 반환 확인
+
+- 컨테이너 재시작 후 첫 스크래핑부터 바로 알림 전송 요구사항 확인
+- 프록시 타임아웃 발생 시 1분 후 재시도 요구사항 확인
+- `fetch_latest_item()`이 `None` 반환 시 별도 로그 생성 요구사항 확인
+- `fetch_latest_item()`이 `None` 반환 시 1분 후 재시도 요구사항 확인
+- `monitoring/donation.py`의 `DonationMonitor.__init__()`에 `retry_delay_seconds: int = 60` 인자 추가
+- `DonationMonitor`에 `self.retry_delay_seconds = max(1, retry_delay_seconds)` 저장 추가
+- `DonationMonitor`에 `self._is_first_scan = True` 추가
+- `DonationMonitor._run_once()`에서 현재 회차가 첫 스캔인지 `is_first_scan`에 저장하도록 작성
+- `DonationMonitor._run_once()`에서 `fetch_latest_item()` 직접 호출 대신 `_fetch_latest_item_with_retry()`를 호출하도록 수정
+- `DonationMonitor._run_once()`에서 첫 스캔이면 이전 저장 URL 존재 여부와 관계없이 알림을 전송하도록 수정
+- `DonationMonitor._run_once()`에서 `previous is None`인 첫 성공 구독도 알림을 전송하도록 수정
+- `DonationMonitor._run_once()`에서 기존 저장 URL과 새 URL이 다르면 알림을 전송하도록 기존 갱신 알림 동작 유지
+- `DonationMonitor._run_once()`에서 각 링크 처리 후 `latest_items`를 새 URL로 저장하도록 유지
+- 전체 링크 처리가 끝나면 `self._is_first_scan = False`로 변경하도록 작성
+- `_fetch_latest_item_with_retry()` 추가
+- `_fetch_latest_item_with_retry()`에서 `TimeoutError` 발생 시 `[스크래핑 타임아웃]` 오류 로그를 남기도록 작성
+- `_fetch_latest_item_with_retry()`에서 일반 예외 발생 시 `[스크래핑 실패]` 오류 로그를 남기도록 작성
+- `_fetch_latest_item_with_retry()`에서 `fetch_latest_item()` 결과가 `None`이면 `[스크래핑 결과 없음]` 오류 로그를 남기도록 작성
+- `_fetch_latest_item_with_retry()`에서 타임아웃, 일반 실패, 결과 없음 모두 `_sleep_before_retry()` 후 같은 링크를 재시도하도록 작성
+- `_sleep_before_retry()` 추가
+- `_sleep_before_retry()`에서 `[나눔 모니터링 재시도 대기] link=%s retry_after_seconds=%s` 활동 로그를 남기도록 작성
+- `_sleep_before_retry()`에서 `asyncio.sleep(self.retry_delay_seconds)` 실행하도록 작성
+- `core/config.py`의 `Settings`에 `monitor_retry_delay_seconds: int = 60` 추가
+- `core/config.py`의 `load_settings()`에 `MONITOR_RETRY_DELAY_SECONDS` 환경 변수 추가
+- `MONITOR_RETRY_DELAY_SECONDS` 기본값을 `60`으로 설정
+- `main.py`에서 `DonationMonitor` 생성 시 `retry_delay_seconds=settings.monitor_retry_delay_seconds` 전달
+- README 나눔 모니터링 섹션에 컨테이너 시작/재시작 후 첫 모니터링 스캔은 현재 최신 나눔 상품도 알림으로 전송한다고 기록
+- README 나눔 모니터링 섹션에 타임아웃, 스크래핑 실패, 최신 상품 미검출 시 60초 후 같은 링크를 재시도한다고 기록
+- README 나눔 모니터링 섹션에 `MONITOR_RETRY_DELAY_SECONDS`로 재시도 지연 시간을 조정할 수 있다고 기록
+- `python -m compileall main.py core monitoring scraping storage notifications bot utils` 실행
+- 컴파일 검증 통과 확인
+- fake monitor 첫 스캔 알림 테스트 작성
+- fake store에 기존 latest item URL이 현재 scraper 반환 URL과 같은 상태를 설정
+- fake monitor 첫 번째 `run_once()`에서 기존 저장 URL과 같아도 알림 1회 전송됨 확인
+- fake monitor 두 번째 `run_once()`에서는 첫 스캔이 아니고 URL도 같으므로 추가 알림이 전송되지 않음 확인
+- fake monitor None/Timeout retry 테스트 작성
+- fake scraper가 첫 호출에서 `None`, 두 번째 호출에서 `TimeoutError`, 세 번째 호출에서 `ScrapedItem`을 반환하도록 설정
+- fake monitor가 같은 링크를 3회 호출한 뒤 알림 1회를 전송함 확인
+- 이번 수정으로 컨테이너 재시작 후 첫 스크래핑부터 현재 최신 상품 알림이 전송되도록 보완됨 확인
+- 이번 수정으로 프록시 타임아웃 또는 최신 상품 미검출 시 같은 링크를 1분 후 재시도하도록 보완됨 확인
+- 이번 수정으로 `fetch_latest_item()`의 `None` 결과가 더 이상 조용히 묻히지 않고 별도 오류 로그로 남도록 보완됨 확인
+
+- 컨테이너 재시작 시 이전에 보낸 상품 링크를 다시 보낼 수 있는지 검토 요청 확인
+- 기존 `DonationMonitor`의 `self._is_first_scan = True` 정책에서는 컨테이너 재시작 후 저장된 `latest_items`와 현재 최신 URL이 같아도 알림을 다시 전송할 수 있음을 확인
+- 다수 유저/다수 모니터링 링크 중복 방지는 현재 `latest_items`가 `detect_link`별로 저장되므로 링크 단위로 대응 가능함 확인
+- 같은 `detect_link`를 구독하는 여러 유저는 `subscriptions_by_link`로 묶여 한 번만 스크래핑되고, 새 상품이면 해당 링크 구독자 모두에게 전송되는 구조 확인
+- 서로 다른 동네/키워드 조합은 `detect_link`가 달라 독립적으로 중복 방지되는 구조 확인
+- 중복 방지 정책을 `previous is None or previous != item.url` 조건으로 결정
+- 완전 최초 링크는 `previous is None`이므로 현재 최신 상품 알림을 전송하도록 정책 결정
+- 컨테이너 재시작 후 같은 최신 상품이면 `previous == item.url`이므로 중복 알림을 보내지 않도록 정책 결정
+- 컨테이너 중단 중 새 상품이 올라온 경우 `previous != item.url`이므로 재시작 첫 스캔에서 알림을 보내도록 정책 결정
+- `monitoring/donation.py`에서 `self._is_first_scan` 제거
+- `DonationMonitor._run_once()`에서 `is_first_scan` 지역 변수 제거
+- `DonationMonitor._run_once()`의 알림 조건에서 `is_first_scan or` 제거
+- `DonationMonitor._run_once()`의 알림 조건을 `previous is None or previous != item.url`로 정리
+- README 나눔 모니터링 섹션의 첫 스캔 알림 설명 수정
+- README에 링크별 저장된 이전 상품이 없거나 이전 상품과 현재 최신 상품이 다를 때만 알림을 전송한다고 기록
+- `python -m compileall monitoring` 실행
+- 컴파일 검증 통과 확인
+- 링크 단위 중복 방지 fake 테스트 작성
+- fake 테스트에서 `previous is None`이면 알림 1회 전송 확인
+- fake 테스트에서 `previous == current`이면 알림 미전송 확인
+- fake 테스트에서 `previous != current`이면 알림 1회 전송 확인
+- 이번 수정으로 컨테이너 재시작 후 이미 보낸 최신 상품을 다시 보내는 중복 알림 가능성을 제거함 확인
+- 이번 수정으로 링크 단위 저장 구조를 유지하면서 최초 링크/신규 상품 알림은 계속 전송되도록 보완됨 확인
+
+- 동네 추가와 키워드 추가 입력에서 쿼리/SQL 인젝션 가능성 분석 요청 확인
+- `rg -n "sqlite|sqlalchemy|pymysql|psycopg|\bSELECT\b|\bINSERT\b|\bUPDATE\b|\bDELETE\b" -g "*.py"` 실행
+- 파이썬 코드에서 SQL DB, SQLAlchemy, 직접 SQL 문자열 사용이 없음을 확인
+- 현재 저장소가 JSON 파일 기반이므로 동네/키워드 추가 경로에서 SQL 인젝션은 직접 발생하지 않는다고 판단
+- 동네/키워드 입력이 `core/query.py`의 `build_detect_link()`를 통해 당근 검색 URL query string으로 들어가는 구조 확인
+- 기존 `build_detect_link()`가 `quote_plus()`를 사용해 키워드를 URL 인코딩하므로 `&search=...` 같은 문자열이 즉시 별도 query 파라미터로 해석되지는 않음을 확인
+- 기존 `sanitize_query_text()`가 `&`, `?`, `=`, `+`만 공백으로 치환하고 있었음을 확인
+- 기존 키워드 추가는 `normalize_keyword()`만 사용해 구분자 문자만 입력한 값이 빈 문자열로 정리된 뒤 `전체` 키워드로 저장될 수 있는 문제 확인
+- `core/query.py`에 `MAX_USER_QUERY_LENGTH = 80` 추가
+- `core/query.py`의 `BLOCKED_QUERY_CHARS`에 fragment/query 구분자인 `#`, `;`도 차단 대상으로 추가
+- `sanitize_query_text()`가 `None` 입력을 허용하고 제어문자를 공백으로 치환하도록 수정
+- `core/query.py`에 `normalize_user_query_text()` 추가
+- `normalize_user_query_text()`가 정리 후 빈 입력이거나 80자를 초과하는 입력이면 `None`을 반환하도록 작성
+- `core/query.py`에 `_normalize_region_code()` 추가
+- `_normalize_region_code()`가 동네 번호를 숫자로 제한하고 앞자리 0을 제거하도록 작성
+- `build_detect_link()`에서 동네 번호를 `_normalize_region_code()`로 검증하도록 수정
+- `build_detect_link()`에서 키워드를 다시 `sanitize_query_text()`로 정리한 뒤 비어 있지 않고 `전체`가 아닐 때만 `search` query를 추가하도록 수정
+- `bot/handlers.py`에서 동네 추가 입력을 `normalize_user_query_text()`로 검증하도록 수정
+- 동네 추가 입력이 비어 있거나 너무 길면 저장소 조회 없이 `ADD_REGION` 상태를 유지하고 재입력을 안내하도록 수정
+- `bot/handlers.py`에 `keyword_input_keyboard()` 추가
+- 키워드 추가 진입, 키워드 추가 실패, 중복 키워드 입력에서 `keyword_input_keyboard()`를 사용하도록 수정
+- 키워드 추가 입력이 비어 있거나 너무 길면 저장하지 않고 `ADD_KEYWORD` 상태를 유지하도록 수정
+- 키워드 중복 입력도 바로 메뉴로 돌아가지 않고 `ADD_KEYWORD` 상태를 유지하도록 수정
+- 키워드 삭제 입력도 `normalize_user_query_text()`를 거치도록 수정
+- `storage/json_store.py`의 `find_regions()`가 호출자에만 의존하지 않고 내부에서 `normalize_user_query_text()`를 다시 수행하도록 수정
+- `find_regions()` 숫자 입력 정규화에서 `int()` 대신 `lstrip("0") or "0"`을 사용해 과도하게 긴 숫자 입력으로 인한 정수 변환 예외 가능성을 제거
+- `storage/json_store.py`의 `add_keyword()`가 저장 전 `normalize_user_query_text()`로 키워드를 재검증하도록 수정
+- `storage/json_store.py`의 `remove_keyword()`가 삭제 전 `normalize_user_query_text()`로 키워드를 재검증하도록 수정
+- `python -m compileall -q bot core storage` 실행
+- 컴파일 검증 통과 확인
+- 임시 검증에서 `독산&search=evil?x=1` 입력이 `독산 search evil x 1`로 정리됨 확인
+- 임시 검증에서 `&?=+#;` 입력은 `None`으로 판정되어 저장 대상이 아님을 확인
+- 임시 검증에서 81자 입력은 `None`으로 판정되어 저장 대상이 아님을 확인
+- 임시 검증에서 `Region(..., "000296")`의 탐지 링크가 `in=296`으로 생성됨 확인
+- 임시 검증에서 키워드 `의자&price=0__999&in=1`은 `search=의자 price 0__999 in 1`로만 들어가고 `price=0__0`, `in=296`은 유지됨 확인
+- 임시 `JsonStore` 검증에서 `find_regions("000296")`이 code `296`을 반환함 확인
+- 임시 `JsonStore` 검증에서 구분자만 포함한 동네 검색은 빈 목록을 반환함 확인
+- 임시 `JsonStore` 검증에서 `add_keyword("의자&price=999")`는 정리된 `의자 price 999`만 저장함 확인
+- 임시 `JsonStore` 검증에서 `add_keyword("&?=+#;")`는 `False`를 반환하고 저장하지 않음을 확인
+- 이번 수정으로 SQL 인젝션 표면은 없음을 명확히 확인했고, URL query 파라미터 주입과 비정상 입력 저장 가능성을 입력/저장/링크 생성 계층에서 보완함 확인
+
+- `Queue_Job_Refactoring.md` 기반 나눔 모니터링 리팩토링 요청 확인
+- 요청 조건이 코드 즉시 수정 전 계획 검토 이후 실제 수정 진행으로 변경됨 확인
+- `monitoring/donation.py`의 기존 `_run_once()`가 구독 링크를 순차 처리하던 구조 확인
+- 기존 `_fetch_latest_item_with_retry()`가 `while True`로 성공할 때까지 무한 재시도하던 구조 확인
+- 단일 링크 실패가 `DonationMonitor.run_once()`의 전체 lock을 오래 점유해 다음 회차가 계속 스킵될 수 있음을 확인
+- `asyncio.Queue` 별도 도입 대신 문서 최종안의 `asyncio.Semaphore` + `asyncio.gather` 방식으로 bounded concurrency를 적용하기로 결정
+- `monitoring/donation.py`에서 `DonationMonitor.__init__()`에 `concurrency: int = 3`, `max_retries: int = 1` 인자 추가
+- `DonationMonitor`에 `self.concurrency = max(1, concurrency)` 저장 추가
+- `DonationMonitor`에 `self.max_retries = max(1, max_retries)` 저장 추가
+- `DonationMonitor._run_once()`에서 링크별 처리 코루틴 `process_link()`를 작성
+- `DonationMonitor._run_once()`에서 `asyncio.Semaphore(self.concurrency)`로 실제 동시 스크래핑 수를 제한하도록 수정
+- `DonationMonitor._run_once()`에서 링크별 작업을 `asyncio.gather()`로 동시에 예약하도록 수정
+- `process_link()`에서 스크래핑 결과가 `None`이면 `[나눔 모니터링 스킵]` 활동 로그를 남기고 해당 링크만 건너뛰도록 작성
+- `process_link()` 내부에 예외 처리를 추가해 한 링크의 저장/알림 처리 예외가 다른 링크 작업을 취소하지 않도록 보완
+- 기존 최신 상품 URL 저장 및 `previous is None or previous != item.url` 알림 조건은 유지
+- 기존 한 링크 안의 여러 구독자 알림은 텔레그램 rate limit 범위를 넓히지 않기 위해 순차 전송 유지
+- `_fetch_latest_item_with_retry()`의 `while True` 무한 루프 제거
+- `_fetch_latest_item_with_retry()`가 `self.max_retries` 횟수만 시도하도록 수정
+- `_fetch_latest_item_with_retry()`가 최종 실패 시 예외를 전파하지 않고 `None`을 반환하도록 수정
+- `_fetch_latest_item_with_retry()`의 타임아웃, 일반 실패, 결과 없음 로그에 `attempt=%s/%s` 정보를 추가
+- 마지막 시도 이후에는 `_sleep_before_retry()`를 호출하지 않고 바로 실패 처리하도록 작성
+- `core/config.py`의 `Settings`에 `monitor_concurrency: int = 3` 추가
+- `core/config.py`의 `Settings`에 `monitor_max_retries: int = 1` 추가
+- `load_settings()`에서 `MONITOR_CONCURRENCY` 환경 변수를 읽도록 추가
+- `load_settings()`에서 `MONITOR_MAX_RETRIES` 환경 변수를 읽도록 추가
+- `main.py`에서 `DonationMonitor` 생성 시 `settings.monitor_concurrency`, `settings.monitor_max_retries`를 전달하도록 수정
+- `README.md`의 나눔 모니터링 설정 설명에 `MONITOR_CONCURRENCY` 기본값 3개 추가
+- `README.md`의 실패 처리 설명을 무한 재시도에서 최대 시도 후 링크 단위 스킵으로 갱신
+- `python -m compileall -q main.py core monitoring` 실행
+- 컴파일 검증 통과 확인
+- fake `DonationMonitor` self-check 작성 및 실행
+- fake self-check에서 7개 링크 중 정상 6개, 실패 1개를 구성
+- fake self-check에서 `concurrency=3`, `max_retries=2`로 실행
+- fake self-check에서 동시 실행 최대값이 3임을 확인
+- fake self-check에서 실패 링크가 정확히 2회 호출된 뒤 스킵됨을 확인
+- fake self-check에서 정상 링크 6개 알림이 전송됨을 확인
+- self-check 출력 `donation monitor concurrency self-check ok` 확인
+- 이번 수정으로 별도 큐/워커 관리 코드 없이 워커 3개 효과를 내는 bounded concurrency 구조가 적용됨 확인
+- 이번 수정으로 실패 링크 하나가 전체 모니터링 회차를 무한 점유하지 않도록 보완됨 확인
+
+- 나눔 탐지 텔레그램 알림 문구 간결화 요청 확인
+- `notifications/telegram.py`의 `TelegramNotifier.send_donation_alert()`가 기존에 `[당근마켓 나눔 탐지 알림]`, `...올라왔습니다!`, `링크:` 문구를 조합하던 구조 확인
+- `notifications/telegram.py`의 알림 본문을 `[{dong_name}][{keyword}] 새 나눔 알림:\n{product_url}` 형식으로 수정
+- `python -m compileall -q notifications` 실행
+- 컴파일 검증 통과 확인
+- fake bot 검증에서 실제 전송 text가 `[역삼동][의자] 새 나눔 알림:\nhttps://example.com` 형식임을 확인
+- 이번 수정으로 런타임 나눔 알림 문구가 요청한 간결한 형식으로 변경됨 확인
+
+- `redundant_notification_issues.md` 기반 중복 나눔 알림 문제 해결 요청 확인
+- 분석 문서에서 기존 `latest_items[detect_link]`가 최신 URL 1개만 기억해 A/B/A 플립플롭 상황에서 중복 알림이 발생할 수 있음을 확인
+- `rg -n "latest_item|latest_items|set_latest|get_latest|send_donation_alert|detect_link|normalize_daangn_url"` 실행
+- 중복 알림 판단 경로가 `monitoring/donation.py`의 `previous != item.url` 조건과 `storage/json_store.py`의 단일 URL 저장 구조에 있음을 확인
+- `storage/json_store.py`에 `RECENT_ITEM_URL_LIMIT = 100` 추가
+- `JsonStore.get_latest_item_url()`이 기존 문자열 값과 새 리스트 값을 모두 읽을 수 있도록 수정
+- `JsonStore.set_latest_item_url()`이 새 `remember_latest_item_url()` 경로를 사용하도록 수정
+- `JsonStore.remember_latest_item_url()` 추가
+- `remember_latest_item_url()`이 기존 문자열 상태를 리스트로 자연 마이그레이션하도록 작성
+- `remember_latest_item_url()`이 URL이 최근 목록에 없을 때만 `True`를 반환하도록 작성
+- `remember_latest_item_url()`이 현재 관측 URL을 맨 앞으로 옮기고 최근 100개까지만 저장하도록 작성
+- `JsonStore._coerce_item_urls()` 추가
+- `monitoring/donation.py`에서 기존 `previous = get_latest_item_url()`, `set_latest_item_url()`, `previous != item.url` 조건을 제거
+- `DonationMonitor`가 `self.store.remember_latest_item_url(detect_link, item.url)`이 `True`일 때만 알림을 보내도록 수정
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 실행
+- 컴파일 검증 통과 확인
+- fake `DonationMonitor` self-check 작성 및 실행
+- fake self-check에서 A -> B -> A 최신글 플립플롭 상황을 재현
+- fake self-check에서 빈 상태일 때 A와 B만 알림 전송되고 두 번째 A는 중복 알림되지 않음을 확인
+- fake self-check에서 기존 문자열 상태 `"A"`도 리스트 상태로 마이그레이션되고 A 재등장 알림이 막힘을 확인
+- self-check 출력 `redundant notification self-check ok` 확인
+- 이번 수정으로 삭제/숨김/캐시 플립플롭으로 과거 URL이 다시 최상단에 노출되어도 최근 100개 안에 있으면 중복 알림하지 않도록 보완됨 확인
+
+- 중복 알림 방지 URL 보관 개수 환경변수 추가 요청 확인
+- 기존 `RECENT_ITEM_URL_LIMIT = 100` 고정 상수를 `JsonStore` 생성자 기본값으로 유지하기로 결정
+- `JsonStore.__init__()`에 `recent_item_url_limit: int = RECENT_ITEM_URL_LIMIT` 인자 추가
+- `JsonStore`에 `self.recent_item_url_limit = max(1, recent_item_url_limit)` 저장 추가
+- `remember_latest_item_url()`이 고정 상수 대신 `self.recent_item_url_limit` 기준으로 최근 URL 목록을 자르도록 수정
+- `core/config.py`의 `Settings`에 `monitor_recent_items_limit: int = 100` 추가
+- `load_settings()`에서 `MONITOR_RECENT_ITEMS_LIMIT` 환경 변수를 읽도록 추가
+- `main.py`의 `JsonStore` 생성 시 `recent_item_url_limit=settings.monitor_recent_items_limit` 전달
+- `README.md`의 나눔 모니터링 설정 설명에 `MONITOR_RECENT_ITEMS_LIMIT` 기본값 100개 추가
+- `python -m compileall -q main.py core storage` 실행
+- 컴파일 검증 통과 확인
+- `recent_item_url_limit=2` fake store self-check 작성 및 실행
+- fake self-check에서 A, B, C 저장 후 목록이 2개로 잘리는지 확인
+- fake self-check에서 잘려 나간 A가 다시 등장하면 새 URL로 판정되어 맨 앞으로 저장되는지 확인
+- self-check 출력 `recent item limit self-check ok` 확인
+- 이번 수정으로 기본 보관 수는 100개를 유지하면서 `.env`에서 `MONITOR_RECENT_ITEMS_LIMIT`로 조정 가능해짐 확인
+
+- `Town_Conflict.md` 기반 포괄 동네/세부 동네 중복 알림 문제 해결 요청 확인
+- 기존 `remember_latest_item_url(detect_link, item.url)`은 링크별 중복만 막으므로 서로 다른 동네 링크에서 같은 상품 URL이 잡히면 같은 유저에게 중복 알림될 수 있음을 확인
+- 동네 계층 모델링이나 구독 등록 제한 대신 알림 발송 직전에 유저별 상품 URL 기준으로 중복 제거하기로 결정
+- `storage/json_store.py`의 기본 `scrape_state.json` 구조에 `notified_items` 추가
+- `JsonStore.remember_notified_item_url(chat_id, item_url)` 추가
+- `remember_notified_item_url()`이 `notified_items[chat_id]`에 최근 알림 URL을 저장하고 기존 `recent_item_url_limit` 기준으로 최대 개수를 제한하도록 작성
+- `monitoring/donation.py`에서 `send_donation_alert()` 호출 직전에 `remember_notified_item_url()`이 `True`일 때만 알림을 보내도록 수정
+- `tests/test_notified_dedupe.py` 추가
+- 테스트에서 같은 유저가 `독산동`, `독산제1동`을 함께 구독하고 두 링크가 같은 상품 URL을 반환할 때 알림이 1번만 전송됨을 확인
+- `python -m unittest tests.test_notified_dedupe` 실행
+- `python -m py_compile monitoring\donation.py storage\json_store.py tests\test_notified_dedupe.py` 실행
+- 검증 통과 확인
+- 이번 수정으로 포괄/세부 동네처럼 서로 다른 `detect_link`가 같은 상품을 반환해도 같은 유저에게는 상품 URL 기준으로 한 번만 알림되도록 보완됨 확인
+
+- 텔레그램 키패드에서 `키보드 끄기` 패드 삭제 요청 확인
+- `/keyboardon`, `/keyboardoff` 기능 삭제 요청 확인
+- `bot/handlers.py`의 `main_keyboard()`에서 `BTN_KEYBOARD_OFF` 버튼 제거
+- `BTN_KEYBOARD_OFF` 상수 제거
+- `ReplyKeyboardRemove` import 제거
+- `DaangnBot.register()`에서 `/keyboardon`, `/keyboardoff` `CommandHandler` 등록 제거
+- `키보드 끄기` 텍스트 버튼 `MessageHandler` 등록 제거
+- `/help` 응답에서 `/keyboardon`, `/keyboardoff` 설명 제거
+- `keyboard_on()`, `keyboard_off()` 핸들러 제거
+- `handle_choice()`의 `BTN_KEYBOARD_OFF` 분기 제거
+- `python -m py_compile bot\handlers.py` 실행
+- 컴파일 검증 통과 확인
+- 이번 수정으로 메인 키패드에서 키보드 끄기 버튼과 관련 명령어가 사라짐 확인
+
+- 텔레그램에서 `/` 입력 시 명령어 자동완성이 뜨도록 요청 확인
+- 텔레그램 Bot API의 `set_my_commands()`로 슬래시 명령 목록을 등록하기로 결정
+- `main.py`에 `BotCommand` import 추가
+- 기존 `start_area_collection()` post-init 함수를 `post_init()`으로 확장
+- `post_init()`에서 `/start`, `/settings`, `/help` 명령어 설명을 `application.bot.set_my_commands()`로 등록하도록 작성
+- 기존 시작 시 동네DB 수집 태스크 예약 동작은 `post_init()` 안에서 유지
+- 관리자용 `/manage`는 일반 사용자 자동완성 노출에서 제외
+- `python -m py_compile main.py bot\handlers.py` 실행
+- 컴파일 검증 통과 확인
+- 이번 수정으로 사용자가 `/`를 입력하면 Telegram 클라이언트에 기본 명령어 자동완성이 표시되도록 보완됨 확인
+
+- 유저 나눔 알림 기록도 `user_activity.log`에 남기도록 요청 확인
+- 기존 나눔 알림 전송 흐름이 `monitoring/donation.py`의 `DonationMonitor._run_once()`에서 `send_donation_alert()`를 호출하는 구조임을 확인
+- `send_donation_alert()` 성공 직후 `activity_logger.info()`를 호출하도록 수정
+- 활동 로그 메시지를 `[나눔 알림 발송] chat_id=... dong=... keyword=... url=...` 형식으로 작성
+- `tests/test_notified_dedupe.py`의 기존 중복 알림 테스트에 `assertLogs()`를 추가
+- 테스트에서 포괄/세부 동네 중복 상황에서도 알림 발송 로그가 1번만 남는지 확인
+- `python -m unittest tests.test_notified_dedupe` 실행
+- `python -m py_compile monitoring\donation.py tests\test_notified_dedupe.py` 실행
+- 검증 통과 확인
+- 이번 수정으로 실제 나눔 알림이 전송될 때마다 `user_activity.log`에도 유저별 발송 기록이 남도록 보완됨 확인
+
+- 나눔 알림에서 URL slug를 한글 제목처럼 디코딩해 쓰기보다 스크래핑된 `item.title`을 본문에 표시하고 링크는 짧게 보내기로 결정
+- 기존 `TelegramNotifier.send_donation_alert()`가 상품 URL만 전송하던 구조 확인
+- `core/query.py`에 `shorten_daangn_product_url()` 추가
+- `shorten_daangn_product_url()`이 `https://www.daangn.com/kr/buy-sell/제목-slug-id/` 형태를 `https://www.daangn.com/kr/buy-sell/id/` 형태로 줄이도록 작성
+- 기존 `/articles/...` 형태나 당근 상품 URL이 아닌 값은 그대로 반환하도록 작성
+- `notifications/telegram.py`에서 `send_donation_alert()` 인자에 `product_title` 추가
+- 텔레그램 나눔 알림 본문을 `[동네] [키워드] 새 나눔 알림`, 상품 제목, 짧은 상품 링크 순서로 전송하도록 수정
+- `monitoring/donation.py`에서 알림 전송 시 `product_title=item.title`을 전달하도록 수정
+- `user_activity.log`의 `[나눔 알림 발송]` 기록에도 `title=...`을 포함하도록 수정
+- 별도 테스트 파일은 추가하지 않고 `python -c` self-check로 URL 축약 동작을 확인
+- `python -m py_compile core\query.py monitoring\donation.py notifications\telegram.py` 실행
+- `python -c "from core.query import shorten_daangn_product_url; ..."` 실행
+- 검증 통과 확인
+- 이번 수정으로 유저 알림에서 상품 제목이 바로 보이고 링크는 상품 ID만 남은 짧은 URL로 전달되도록 보완됨 확인
+
+- 텔레그램 `BotCommand`에 상세 설정 명령어 추가 요청 확인
+- 요청 명령어가 자동완성에만 뜨면 실제 입력 시 동작하지 않으므로 기존 버튼 기능과 같은 동작을 하는 slash command 핸들러도 함께 추가하기로 결정
+- `main.py`의 `set_my_commands()` 목록에 `/areasetting`, `/areaview`, `/areaadd`, `/areadelete` 추가
+- `main.py`의 `set_my_commands()` 목록에 `/keywordsetting`, `/keywordview`, `/keywordadd`, `/keyworddelete` 추가
+- `main.py`의 `set_my_commands()` 목록에 `/arlam` 추가
+- `bot/handlers.py`의 `ConversationHandler` entry point에 새 slash command `CommandHandler`들을 추가
+- `area_setting()`, `area_view()`, `area_add()`, `area_delete()` 핸들러 추가
+- `keyword_setting()`, `keyword_view()`, `keyword_add()`, `keyword_delete()` 핸들러 추가
+- `notification_setting()` 핸들러 추가
+- 기존 버튼 선택 분기에서 새 핸들러들을 호출하도록 정리해 버튼과 slash command가 같은 동작을 공유하도록 수정
+- `/areaadd`, `/keywordadd`는 각각 입력 대기 상태로 진입하도록 작성
+- `/areadelete`, `/keyworddelete`는 기존 등록 목록을 보여준 뒤 삭제 선택 상태로 진입하도록 작성
+- `/arlam`은 기존 알림 설정 토글 동작과 같은 흐름으로 작성
+- `python -m py_compile main.py bot\handlers.py` 실행
+- 컴파일 검증 통과 확인
+- 이번 수정으로 `/` 자동완성에 상세 설정 명령어가 표시되고, 입력한 명령어가 기존 키패드 기능과 동일하게 동작하도록 보완됨 확인
+
+- `BotCommand`의 `/keyword~` 명령어를 `/kwd~`로 줄이는 요청 확인
+- `main.py`의 `set_my_commands()`에서 `/keywordsetting`, `/keywordview`, `/keywordadd`, `/keyworddelete`를 각각 `/kwdsetting`, `/kwdview`, `/kwdadd`, `/kwddelete`로 수정
+- `bot/handlers.py`의 `CommandHandler` 등록도 같은 이름으로 수정해 자동완성과 실제 slash command 동작이 일치하도록 유지
+- 기존 `keyword_setting()`, `keyword_view()`, `keyword_add()`, `keyword_delete()` 핸들러 구현은 그대로 재사용
+- `python -m py_compile main.py bot\handlers.py` 실행
+- 컴파일 검증 통과 확인
+- 이번 수정으로 키워드 관련 slash command가 짧은 `/kwd~` 형태로 표시되고 동작하도록 변경됨 확인
+
+- `제외 키워드` 기능 추가 요청 확인
+- 제외 키워드는 나눔 상품 제목에 등록된 제외 키워드가 토큰 기반 AND 매칭될 경우 유저별 알림을 보내지 않는 기능으로 결정
+- `core/query.py`에 `keyword_matches_text(keyword, text)` 추가
+- `keyword_matches_text()`가 제외 키워드를 공백 토큰으로 나누고 모든 토큰이 제목에 포함될 때만 매칭되도록 작성
+- 빈 제외 키워드가 매칭되지 않도록 `bool(tokens)` 방어 추가
+- `storage/json_store.py`의 신규 사용자 기본값에 `skip_keywords` 추가
+- `JsonStore.add_skip_keyword()` 추가
+- `JsonStore.remove_skip_keyword()` 추가
+- `scraping/daangn.py`의 `iter_subscriptions()`가 각 구독에 유저의 `skip_keywords`를 함께 넘기도록 수정
+- `monitoring/donation.py`에서 알림 전송 및 `notified_items` 기록 전에 제외 키워드 매칭 여부를 확인하도록 수정
+- 제외 키워드가 매칭되면 `[나눔 알림 제외] chat_id=... skip_keyword=... title=... url=...` 활동 로그를 남기고 전송을 건너뛰도록 작성
+- `bot/handlers.py`의 메인 키보드에 `제외 키워드 설정` 버튼 추가
+- `bot/handlers.py`에 `제외 키워드 조회`, `제외 키워드 추가`, `제외 키워드 삭제` 하위 키보드 추가
+- `bot/handlers.py`에 `skip_keyword_setting()`, `skip_keyword_view()`, `skip_keyword_add()`, `skip_keyword_delete()` 추가
+- `bot/handlers.py`에 `add_skip_keyword()`, `delete_skip_keyword()`, `_reply_skip_keyword_list()` 추가
+- `ConversationHandler` 상태에 `ADD_SKIP_KEYWORD`, `DELETE_SKIP_KEYWORD` 추가
+- `BotCommand`와 실제 `CommandHandler`에 `/skipkwdsetting`, `/skipkwdview`, `/skipkwdadd`, `/skipkwddelete` 추가
+- `python -m py_compile main.py bot\handlers.py core\query.py storage\json_store.py scraping\daangn.py monitoring\donation.py` 실행
+- `python -c` self-check로 토큰 AND 매칭과 빈 키워드 미매칭 확인
+- `python -c` self-check로 제외 키워드 저장소 추가/중복/삭제 확인
+- 검증 통과 확인
+- 이번 수정으로 유저가 제외 키워드를 등록하면 상품 제목이 해당 키워드의 모든 토큰을 포함할 때 해당 유저에게 알림이 전송되지 않도록 보완됨 확인
+
+- 프로젝트 구조와 내용과 기능을 `README.md`에 상세히 작성하는 요청 확인
+- 민감 개인 정보는 작성하지 말라는 요청에 따라 Telegram Bot Token, 실제 chat ID, Proxy 계정값은 문서에 포함하지 않기로 결정
+- 기존 `README.md`를 현재 코드 기준 상세 문서로 교체
+- README에 프로젝트 개요와 주요 기능 추가
+- README에 Python 실행 방법과 Docker 실행 방법 추가
+- README에 Telegram slash command 목록 추가
+- README에 Telegram 키보드 구조 추가
+- README에 동네DB 자동 수집 흐름과 관련 환경변수 기본값 추가
+- README에 나눔 모니터링 흐름과 중복 알림 방지 구조 추가
+- README에 알림 메시지 형식과 짧은 상품 URL 전송 방식 추가
+- README에 제외 키워드의 토큰 기반 AND 매칭 설명 추가
+- README에 Proxy, User-Agent, 환경변수, 데이터 파일, 로그 설명 추가
+- README에 프로젝트 디렉터리 구조 추가
+- README에 보안 주의사항과 간단 점검 명령 추가
+- 실제 민감값 대신 `<telegram-bot-token>`, `<telegram-chat-id>`, `<상품ID>` 같은 placeholder만 사용
+- 문서 변경만 수행했으므로 코드 컴파일 검증은 생략
+- 이번 수정으로 README만 보고 프로젝트 목적, 실행, 설정, 저장 데이터, 주요 기능을 파악할 수 있도록 보완됨 확인
+
+- Github Secrets 및 환경변수로 Proxy On/Off 제어(`PROXY_ENABLED`) 기능 추가 요청 확인
+- `core/config.py`: `Settings`에 `proxy_enabled: bool = True` 추가 및 `load_settings()`에서 `PROXY_ENABLED` 환경변수 파싱(`true`/`false`, `1`/`0` 등) 추가
+- `scraping/proxy.py`: `ProxyRotator`에 `enabled: bool = True` 필드 추가, `from_env()`에서 `enabled` 인자 지원 및 `requests_proxy()`에서 `if not self.enabled: return None` 처리 추가
+- `main.py`: `build_components()`에서 `ProxyRotator.from_env(settings.proxy_rotate_seconds, enabled=settings.proxy_enabled)` 형태로 `proxy_enabled` 설정 전달
+- `.github/workflows/RPi3.yml`: `Write env file` 및 `Deploy to Raspberry Pi 3` 단계에 `PROXY_ENABLED=${{ secrets.PROXY_ENABLED }}` 주입 추가
+- `.env`: `PROXY_ENABLED=true` 기본값 추가
+- `Bot_Function_Specification.md`: Github Actions secrets 목록에 `secrets.PROXY_ENABLED` 추가
+- `README.md`: `PROXY_ENABLED` 환경변수 설명 및 표 항목 추가
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 검증 완료
+- `python -c`를 통한 `PROXY_ENABLED` on/off 시 프록시 동작 단위 검증 완료
+
+- 컨테이너 로그에 스크래핑 실패 및 모니터링 로그가 출력되지 않고 텔레그램 HTTP POST만 출력되던 문제 분석
+- `utils/logging_config.py`: `activity_logger`와 `error_logger`에 파일 핸들러 외에 `logging.StreamHandler`를 추가하여 Docker 컨테이너 표준 출력/표준 에러(`sys.stdout`, `sys.stderr`)로 로그가 출력되도록 수정
+- `scraping/daangn.py`: `_request_with_retry`에서 HTTP 요청 재시도 시 warning 로그 기록 및 최종 실패 시 원인 예외(`last_error`)와 타임아웃/통신 오류 메시지를 명확히 예외에 포함하도록 개선
+- `monitoring/donation.py`: `DonationMonitor._run_once`에 대상 링크 수 로깅 추가, `_fetch_latest_item_with_retry`에서 예외 발생 시 원인(`__cause__`)을 포함하여 `[스크래핑 실패]` 로그를 상세히 출력하도록 개선
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 검증 완료
+- `python -c`를 통한 `StreamHandler` 표준 출력/표준 에러 로깅 동작 검증 완료
+
+- `error='challenge'` 발생 원인 분석: CAPTCHA 차단이 아니라, 당근마켓 SSR(Remix) 응답 구조에서 `pow`가 없거나 None이고 `route_data['allPage']['fleamarketArticles']`에 이미 검색된 상품 목록이 내려오는 구조로 변경되어 발생한 `KeyError: 'challenge'`임을 확인
+- `scraping/daangn.py`: `_fetch_fleamarket_articles()`에서 `route_data['allPage']['fleamarketArticles']` 또는 `route_data['allPage']['articles']`를 우선적으로 읽어 상품 목록을 추출하도록 수정
+- `scraping/daangn.py`: `pow` 데이터가 주어지는 경우에만 PoW 계산 및 search API fallback 요청을 수행하고, 상품이 없거나 `pow`가 없는 경우 빈 리스트 `[]`를 안전하게 반환하도록 수정
+- `python -c`로 상품이 없는 동네 링크(`in=10019`), 전체 나눔 링크(`price=0__0`), 키워드 나눔 링크(`search=나눔`)에 대한 `fetch_latest_item` 테스트 검증 완료
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 컴파일 검증 완료
+
+- 매월 1일 0시 `in=1`부터 전면 재수집, 10일 및 20일 0시 신규 동네 번호 추가 수집 스케줄 변경 요청 확인
+- `monitoring/area_collection.py`: `AreaDatabaseCollector`에 `collect_from_start(start_number: int = 1)` 메서드 추가하여 지정된 번호(기본 1)부터 전면 재수집 수행 기능 작성
+- `main.py`: `application.job_queue`에 매월 1일 00:00(KST) 전면 재수집(`collect_from_start(1)`), 매월 10일 00:00(KST) 및 20일 00:00(KST) 신규 수집(`collect_from_next_number()`) 스케줄 등록
+- `README.md`: 동네DB 자동 수집 스케줄 설명(매월 1일 전면 재수집, 10일/20일 신규 번호 수집) 반영
+- `python -c`를 통한 `collect_from_start(1)` 및 `collect_from_next_number()` 동작 단위 검증 완료
+
+- 봇/컨테이너 시작 시 불필요하게 즉시 동네DB 수집이 트리거되던 `post_init` 내 `asyncio.create_task` 제거 요청 확인
+- `main.py`: `post_init()`에서 `area_collector.collect_from_next_number()` 백그라운드 태스크 및 `log_area_collection_task_result` 콜백 제거 (오직 정기 스케줄에 의해서만 수집 실행)
+- `main.py`: `run_monthly` 스케줄(1일 전면 재수집, 10일/20일 추가 수집)에 `job_kwargs={"misfire_grace_time": 3600, "coalesce": True, "max_instances": 1}` 옵션 추가하여 스케줄러 안정성 강화
+- `README.md`: 동네DB 자동 수집 설명에서 봇 시작 시 즉시 수집 문구 제거 및 정기 스케줄 기반 설명으로 업데이트
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 컴파일 검증 완료
+- `python -c`를 통한 메인 모듈 및 설정 임포트 검증 완료
+
+- Docker 컨테이너 및 봇 스케줄러 기준 시간대를 환경변수/Github Secrets(`TZ`, 기본값 `UTC`)로 주입받을 수 있도록 지원 요청 확인
+- `Dockerfile`: `tzdata` 패키지 설치 및 `ENV TZ=UTC` 기본 환경변수 설정
+- `docker-entrypoint.sh`: `: "${TZ:=UTC}"` 및 `export TZ` 추가
+- `core/config.py`: `Settings`에 `tz: str = "UTC"` 필드 추가 및 `load_settings()`에서 `os.getenv("TZ", "UTC")` 파싱
+- `main.py`: `ZoneInfo(settings.tz)`를 통해 동적 시간대 적용 및 잘못된 시간대 예외 발생 시 `UTC` fallback 로직 추가
+- `.github/workflows/RPi3.yml`: Smoke test 및 Raspberry Pi 배포 `.env` 생성 단계에 `TZ=${{ secrets.TZ || 'UTC' }}` 주입 추가
+- `.env`: `TZ=UTC` 기본값 추가
+- `Bot_Function_Specification.md`, `README.md`: `TZ` 환경변수(기본값 `UTC`) 및 GitHub Secrets 설명 추가
+- `python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils` 컴파일 검증 완료
+- `python -c`로 `TZ` 환경변수 주입 시 기본값 `UTC` 및 사용자 설정 시간대(`Asia/Seoul`) 정상 파싱 검증 완료
+
+## 현재 최종 구조
+
+```text
+.github/
+.dockerignore
+Dockerfile
+bot/
+core/
+docker-entrypoint.sh
+monitoring/
+notifications/
+resources/
+scraping/
+storage/
+utils/
+main.py
+pyproject.toml
+requirements.txt
+README.md
+Bot_Function_Specification.md
+code-history.md
+```
+
+## 현재 최종 검증 명령
+
+```powershell
+python -m compileall -q main.py bot core monitoring notifications resources scraping storage utils
+```
+
+```powershell
+python -c "import tomllib; tomllib.load(open('pyproject.toml','rb')); import main; from core import load_settings; from scraping import DaangnScraper; print('imports ok')"
+```
+
+```powershell
+python -c "import os; from core.config import load_settings; os.environ.pop('TZ', None); s1 = load_settings(); assert s1.tz == 'UTC'; os.environ['TZ'] = 'Asia/Seoul'; s2 = load_settings(); assert s2.tz == 'Asia/Seoul'; print('TZ settings test passed!')"
+```
